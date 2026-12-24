@@ -4,7 +4,7 @@ name: Deploy to Hostinger
 # The `old` branch is the site that was live until 2026-09-07; it never deploys.
 #
 # There is no test site: test.azkashine.com was retired on 2026-09-10. Check a change
-# on your machine before pushing - npm run check, npm test, npm run build.
+# on your machine before pushing - npm run check, npm run build.
 on:
   push:
     branches: [main]

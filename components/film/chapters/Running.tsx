@@ -25,6 +25,9 @@ import { registerSegment, type TraceFrame } from "@/lib/film/trace";
 
 const SCENE = "running";
 
+/** One tick on the trace per product. Changes with `PRODUCTS`. */
+const TICKS = 6;
+
 /**
  * `screens` is how long the traverse holds the scroll on a wide screen. It was 8 on the
  * film; the enterprise home page (2026-10-07) runs it at 4, because management found the
@@ -121,11 +124,11 @@ export function Running({ children, screens = 8 }: { children: ReactNode; screen
 
         // A tick per product passed. The record of where it has been, which is what a
         // trace is for.
-        const ticks = Math.floor(s.p * 8);
+        const ticks = Math.floor(s.p * TICKS);
         ctx.strokeStyle = colours.live;
         ctx.lineWidth = 1;
         for (let i = 1; i <= ticks; i++) {
-          const tx = x + ((f.w - x * 2) / 8) * i;
+          const tx = x + ((f.w - x * 2) / TICKS) * i;
           ctx.beginPath();
           ctx.moveTo(tx, y - 5);
           ctx.lineTo(tx, y + 5);

@@ -22,7 +22,7 @@ export const FLOOR = {
   /** Names the scene for assistive technology. Not shown. */
   label: "Every product, in the room",
 
-  /** Reads "03 / 08" beside the practice name on the panel in focus. */
+  /** Reads "03 / 06" beside the practice name on the panel in focus. */
   counterSeparator: "/",
 
   /** Read out when the floor brings a new product forward. */
@@ -32,7 +32,7 @@ export const FLOOR = {
 
   /** The link out of chapter 04 on the home page, which now lands on `/products/`. */
   onward: {
-    label: "All eight products",
+    label: "All six products",
     line: "Compare them side by side, with details on each.",
     cta: "Explore all products",
   },

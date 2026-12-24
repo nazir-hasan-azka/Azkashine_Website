@@ -20,9 +20,9 @@ disk as of 2026-09-10; everything it contributed is already in `lib/content/`.
 
 ## Where it stands
 
-**Live in production.** Sixteen routes at **https://www.azkashine.com** since
-2026-09-07; last deployed 2026-10-08 (`f0d0aa2`). Eight live products under the Siddhi
-names (CloudSiddhi became IntentSiddhi on 2026-10-07), three coming soon, two practices,
+**Live in production.** Fourteen routes at **https://www.azkashine.com** since
+2026-09-07; last deployed 2026-10-08 (`f0d0aa2`). Six products under the Siddhi
+names (CloudSiddhi became IntentSiddhi on 2026-10-07), two coming soon, two practices,
 four services. `PLAN.md` has the 2026-10-06 to 08 record and what is waiting on Nazir.
 
 ### One repository, one site
@@ -36,8 +36,8 @@ Everything is **`nazir-hasan-azka/Azkashine_Website`**. Two branches, one folder
 
 **There is no test site.** test.azkashine.com was retired on 2026-09-10 at Nazir's call, so
 nothing sits between a push and the live site. The check happens before the push, on this
-machine: `npm run check`, `npm test` against `npm run dev`, and `npm run build`. Run all
-three for anything a visitor will see.
+machine: `npm run check` and `npm run build`, and a look at the page on phone and desktop
+widths. The browser test suites were removed on 2026-12-25 at Nazir's request.
 
 `Old` is the site that was live until 2026-09-07, kept to read and never to deploy. The two
 folders are separate clones, so deleting one cannot break the other.
@@ -98,25 +98,24 @@ all shipped on 2026-09-07. Sharing a link gets a real card.
 
 # The four standards
 
-These four are enforced by something that runs. Everything else is reference.
+The last two are enforced by something that runs; the first two are checked by eye.
 
 **A standard nobody can check is a wish.** A new rule that cannot be folded into one of
 these four is advisory, and belongs in a rule file, not here.
 
 | | Enforced by |
 |---|---|
-| **1 · It works on every screen** | `npm test` → `responsive.mjs` — 16 routes × 16 viewports, 320×568 to 2560×1440. No overflow, headline on the gutter at both edges, every gap that must stay positive |
-| **2 · Every link resolves and can be clicked** | `npm test` → `links.mjs` — dead hrefs, links painted over at three widths, and 24×24 pointer targets (WCAG 2.2 SC 2.5.8, inline links exempt) |
+| **1 · It works on every screen** | Looked at by hand: phone, tablet and desktop, no sideways scroll |
+| **2 · Every link resolves and can be clicked** | Checked by hand when a route is added or removed |
 | **3 · Copy and tokens hold** | `npm run check` → `standards.mjs` — apostrophes, double spaces, stray whitespace; no raw hex, no arbitrary type sizes |
 | **4 · Types and lint are clean** | `npm run check` — `tsc --noEmit` and `eslint`, both exit 0 |
 
 ```bash
 npm run dev     # localhost:3000
 npm run check   # types, lint, copy, tokens — no server needed, run this first
-npm test        # the browser suites — needs the dev server up
 ```
 
-Both failures the link suite catches have happened here. A link can point nowhere, or it
+Both link failures have happened here. A link can point nowhere, or it
 can be **covered** — right href, painted over. The hero's closing band sat on "Book a
 demo" at three phone sizes and nothing errored.
 

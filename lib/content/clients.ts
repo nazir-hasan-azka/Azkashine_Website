@@ -1,24 +1,13 @@
 /**
  * The partner logos, shown in the closing chapter of the home page.
  *
- * FIFTEEN PARTNERS FROM 2026-10-06, named by Nazir in this order. Alpha Power, one of
- * the original five, is not among them and was removed. "Our partners" is the heading he
- * confirmed for the original five on 2026-09-06; the new list came from him as partners.
+ * TEN PARTNERS. Nazir named fifteen on 2026-10-06; AionX, IXAI, Qudrah, Prowess and Open
+ * Insights Technology were removed at his direction on 2026-12-25, having done no business
+ * together in the past year. New partners are added once their NDAs are signed.
  *
  * WHERE THE ARTWORK CAME FROM. Every mark was taken from the company's own website on
  * 2026-10-06 — the logo file its header serves, as SVG where the site has one (Vi, VVDN,
- * MVS360) and as the largest PNG it serves otherwise, trimmed to its ink. Three needed
- * more than a download, and are worth knowing about before anyone replaces them:
- *
- *   - **Qudrah** and **Open Insights Technology** set their names as live text beside an
- *     icon, so there is no single logo file. Both were rebuilt from the company's own
- *     icon file and the exact font and weight the site uses (DM Sans 800 for Qudrah,
- *     Montserrat 700 for Open Insights). Qudrah's name is white on its dark site; here it
- *     is set in near-black for a light background. Open Insights' 8px tagline was left
- *     off, as it is unreadable at this size. If either company supplies artwork, use it.
- *   - **AionX** designs its logo as a white mark on a navy block, so the block is kept.
- *   - **Prowess** only serves a 264×40 file, which is a little soft on a 2× screen. A
- *     larger file from them would be an improvement.
+ * MVS360) and as the largest PNG it serves otherwise, trimmed to its ink.
  *
  * Vi's mark is the current lowercase "vi" lockup from myvi.in, not the older uppercase
  * one the previous file showed. CSG is Centre Systems Group (centresystemsgroup.net) —
@@ -55,16 +44,11 @@ export const CLIENT_LOGOS: ClientLogo[] = [
   { file: "vvdn.svg", name: "VVDN Technologies", width: 981, height: 342, country: "India" },
   { file: "cloudit.png", name: "CloudIT ME", width: 491, height: 210, country: "Qatar" },
   { file: "engineai.png", name: "Engine AI", width: 1196, height: 194, country: "Oman" },
-  { file: "ixai.png", name: "IXAI Solutions", width: 129, height: 122, weight: 0.9, country: "Spain" },
   { file: "mvs360.svg", name: "MVS360", width: 160, height: 84, country: "USA" },
   { file: "csg.png", name: "Centre Systems Group", width: 1562, height: 527, country: "Saudi Arabia & UAE" },
-  { file: "qudrah.png", name: "Qudrah Software and Digital Solutions", width: 1170, height: 267, weight: 0.85, country: "Saudi Arabia" },
   { file: "telenoc.png", name: "Telenoc", width: 391, height: 147, country: "Saudi Arabia" },
   { file: "mruqmi.png", name: "Mishroua Ruqmi for IT Systems", width: 1192, height: 193, country: "Saudi Arabia" },
-  { file: "prowess.png", name: "Prowess", width: 264, height: 40, weight: 0.8, country: "Saudi Arabia" },
   { file: "mizala.png", name: "Mizala", width: 698, height: 190, weight: 0.9, country: "Saudi Arabia" },
-  { file: "openinsights.png", name: "Open Insights Technology", width: 1398, height: 461, weight: 1.15, country: "UAE" },
-  { file: "aionx.png", name: "AionX Techno Space", width: 367, height: 163, weight: 0.85, country: "India" },
 ];
 
 /**
@@ -75,8 +59,6 @@ export function logoWidth(logo: ClientLogo, base = 62): number {
   return Math.round(base * Math.pow(logo.width / logo.height, 0.6) * (logo.weight ?? 1));
 }
 
-/** The counted claim above the partner cards. The numbers come from `CLIENT_LOGOS`. */
-export const CLIENTS_REACH = {
-  partnersAcross: "partners across",
-  countries: "countries",
-} as const;
+/** The line above the partner cards, Nazir's wording of 2026-12-25. It follows
+ *  `CLIENTS_LABEL`, and replaced a count of partners and countries. */
+export const CLIENTS_STATEMENT = "And business collaborations with";

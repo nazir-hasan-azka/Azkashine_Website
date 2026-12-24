@@ -29,6 +29,6 @@ All user-facing sentences live here, so they can be checked in one place.
   (ConnectSiddhi's was for Qatar Aeronautical Academy) is a source of product facts, not a
   licence to name the client.
 
-**Partners, 2026-10-06:** fifteen, from Nazir's list; logos and sources are noted at the
+**Partners, 2026-10-06:** fifteen, cut to ten on 2026-12-25, from Nazir's list; logos and sources are noted at the
 top of `clients.ts`. "Our partners" was confirmed for the original five on 2026-09-06; the
 other ten are on the waiting list in `PLAN.md`.

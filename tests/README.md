@@ -1,5 +1,8 @@
 # Tests
 
+> The browser suites (`hero`, `links`, `responsive`) were removed on 2026-12-25 at Nazir's
+> request. Only `standards.mjs` remains. The notes on them below are kept as history.
+
 Playwright scripts, no test framework. They drive a real browser against a running dev
 server and assert on computed styles, measured geometry and pixels read back off the
 canvas — which is what lets them catch things the eye misses.

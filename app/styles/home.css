@@ -281,7 +281,7 @@
   padding-bottom: calc(var(--hp-space) * 1.5);
 }
 
-/* ─── Partners: the counted claim above the card wall (2026-10-07) ──────────── */
+/* ─── Partners: the line above the card wall (2026-10-07) ──────────── */
 .cr-stat {
   margin-top: 1rem;
   font-size: var(--text-display-sm);
@@ -290,12 +290,4 @@
   line-height: 1.05;
   text-wrap: balance;
   color: var(--color-ink);
-}
-
-.cr-num {
-  font-variant-numeric: tabular-nums;
-  background: var(--hp-material, var(--color-blue-700));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }

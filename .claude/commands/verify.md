@@ -3,7 +3,8 @@ description: Run the four standards and report honestly
 ---
 
 1. `npm run check` — types, lint, copy, tokens. No server needed.
-2. Confirm the dev server is up, then `npm test`.
+2. `npm run build`, then look at every changed page at phone, tablet and desktop widths.
+   The browser suites were removed on 2026-12-25.
 3. If anything fails, read the failure before changing anything. The suites assert on
    measured geometry, so a failure is usually real and usually not where it says.
 

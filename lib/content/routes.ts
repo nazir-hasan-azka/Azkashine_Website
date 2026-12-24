@@ -8,7 +8,7 @@
  * drift — a number written as a word in a sentence is a number nobody updates.
  *
  * TWO PRACTICES FROM 2026-10-06, when Cloud Services & Testing was retired. The products
- * split 5 / 2 between them, which is a fact and not something to hide, but no sentence
+ * split 4 / 2 between them, which is a fact and not something to hide, but no sentence
  * here presents AI as the main event and the other as the remainder. Where a count would
  * do that, the sentence counts capabilities instead — those are four and four.
  */
@@ -57,7 +57,7 @@ export const CATEGORY_PAGE = {
 export const PRODUCTS_PAGE = {
   metaTitle: "Products",
   metaDescription:
-    "Eight products built and operated by Azkashine — governed AI agents, conversational AI on WhatsApp and the web, audit intelligence and XBRL automation, telecom service fulfilment, whistleblowing, and frontline hiring.",
+    "Six products built and operated by Azkashine — governed AI agents, audit intelligence and XBRL automation, whistleblowing, telecom service fulfilment, frontline hiring, and vision AI.",
   crumb: "Products",
   title: "Products",
   lede: `${

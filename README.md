@@ -23,8 +23,6 @@ npm run dev                       # http://localhost:3000
 
 ```bash
 npm run check                     # types, lint, copy and token rules - no server needed
-npx playwright install chromium   # once
-npm test                          # browser suites - needs the dev server running
 ```
 
 ```bash

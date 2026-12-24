@@ -42,14 +42,14 @@ export interface Reason {
 export const REASONS: Reason[] = [
   {
     id: "in-production",
-    title: "Eight products, already running",
+    title: "Products already running",
     description:
-      "Eight of our products are live and in use today. AuditSiddhi generates regulator-ready filings for SOCPA and Tadawul in Saudi Arabia, Q-Disclosure in Qatar, SEC EDGAR, MCA India and ESEF in Europe. NodeSiddhi runs multi-agent workflows across OpenAI, Gemini and Claude. When we say we can build something, there is usually a version of it already running that you can go and look at.",
+      "Our products are in use today. AuditSiddhi generates regulator-ready filings for SOCPA and Tadawul in Saudi Arabia, Q-Disclosure in Qatar, SEC EDGAR, MCA India and ESEF in Europe. When we say we can build something, there is usually a version of it already running that you can go and look at.",
     icon: "/why/business-first.png",
     iconWidth: 486,
     iconHeight: 414,
     evidence: [],
-    products: ["auditsiddhi", "nodesiddhi", "prosiddhi"],
+    products: ["auditsiddhi", "agentsiddhi", "prosiddhi"],
   },
   {
     id: "governed",

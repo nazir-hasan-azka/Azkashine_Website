@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Azkashine — AI products, platforms, and engineering services",
     description:
-      "Eight products across AI & automation and digital platforms — built, run, and governed.",
+      "Six products across AI & automation and digital platforms — built, run, and governed.",
     url: SITE.url,
     siteName: SITE.name,
     type: "website",

@@ -5,6 +5,9 @@ paths:
 
 # Tests
 
+> The browser suites (`hero`, `links`, `responsive`) were removed on 2026-12-25 at Nazir's
+> request. Only `standards.mjs` remains. The notes on them below are kept as history.
+
 Four suites. `standards.mjs` needs nothing; the rest need `npm run dev` running.
 
 - **A green check that inspected nothing is worse than a red one.** `standards.mjs` passed

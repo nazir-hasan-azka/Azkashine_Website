@@ -716,7 +716,6 @@ button:hover > .nudge {
 
 @media (min-width: 640px) {
   .clients-row {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
   }
 }
@@ -724,13 +723,6 @@ button:hover > .nudge {
 @media (min-width: 1024px) {
   .clients-row {
     grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-}
-
-/* Fifteen do not divide by two: on a phone the last card spans the row. */
-@media (max-width: 639px) {
-  .client-card:last-child {
-    grid-column: span 2;
   }
 }
 

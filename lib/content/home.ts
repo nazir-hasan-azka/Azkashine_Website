@@ -30,7 +30,7 @@ export const HOME_HERO = {
 export const HOME_PAGE = {
   whatWeDo: {
     eyebrow: "What we do",
-    title: "Two practices, seven capabilities and eight products in production.",
+    title: "Two practices, seven capabilities and six products.",
     more: "More on",
   },
   products: {
@@ -50,10 +50,10 @@ export const HOME_PAGE = {
         body: "We build the software and operate the cloud beneath it, on AWS, Azure or GCP.",
       },
       {
-        /* "Partners", not "teams": the fifteen partners in `clients.ts` are what is on
+        /* "Partners", not "teams": the partners in `clients.ts` are what is on
            record in these regions. */
         title: "Delivering across regions",
-        body: "With partners across India, the Middle East, Europe and the US.",
+        body: "With partners across India, the Middle East and the US.",
       },
       {
         title: "Governed by default",

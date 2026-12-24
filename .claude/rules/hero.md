@@ -11,7 +11,7 @@ around it. Everything below cost real time to find.
 - **The reserves live in two files and must agree.** `reserves()` in `ApertureCanvas.tsx`
   sizes the canvas. `--hero-top-reserve` / `--hero-bottom-reserve` in `globals.css` size
   the DOM fallback. They have drifted twice; both times the symptom was a collision, not
-  an error. Change one, change the other, then run `npm test`.
+  an error. Change one, change the other, then look at the hero in a browser.
 - **A line box is not the ink.** Archivo Black's ascender and descender overflow a 0.88
   line-height by about a quarter of an em at each end, so four lines paint ~4.01em, not
   3.52. `INK = lineCount * 0.88 + 0.49` is that correction. Sizing the box and ignoring

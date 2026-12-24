@@ -49,48 +49,6 @@ export function AuditSiddhiVisual() {
   );
 }
 
-export function NodeSiddhiVisual() {
-  const agents = [
-    ["Format detection", "done"],
-    ["Schema intelligence", "done"],
-    ["Validation", "running"],
-    ["Human governance", "waiting"],
-    ["Orchestration", "idle"],
-  ] as const;
-  return (
-    <AppFrame title="NodeSiddhi — pipeline run #2703">
-      <ul className="space-y-2">
-        {agents.map(([name, state]) => (
-          <li
-            key={name}
-            data-live-step=""
-            className="flex items-center gap-3 rounded-lg border border-border px-3 py-2"
-          >
-            <span
-              aria-hidden="true"
-              className={
-                state === "done"
-                  ? "h-2 w-2 shrink-0 rounded-full bg-accent-green"
-                  : state === "running"
-                    ? "h-2 w-2 shrink-0 rounded-full bg-brand"
-                    : "h-2 w-2 shrink-0 rounded-full bg-border-strong"
-              }
-            />
-            <span className="min-w-0 flex-1 truncate text-xs font-medium text-ink">
-              {name} Agent
-            </span>
-            <span className="text-[11px] capitalize text-muted">{state}</span>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-3 flex items-center justify-between rounded-lg bg-surface-2 px-3 py-2">
-        <span className="text-[11px] text-muted">Low-confidence result routed for review</span>
-        <Pill tone="warn">Human in the loop</Pill>
-      </div>
-    </AppFrame>
-  );
-}
-
 export function AgentSiddhiVisual() {
   return (
     <AppFrame title="AgentSiddhi — enterprise discovery">
@@ -129,101 +87,6 @@ export function AgentSiddhiVisual() {
         Full execution trace retained for audit
       </p>
     </AppFrame>
-  );
-}
-
-export function SmartSiddhiVisual() {
-  return (
-    <AppFrame title="SmartSiddhi">
-      <div className="space-y-2.5">
-        <Bubble side="user">Can you check the status of invoice INV-8842?</Bubble>
-        <Bubble side="bot">
-          Found it in the CRM — issued 12 Feb, due 14 Mar, currently unpaid. Would you like
-          me to send a reminder?
-        </Bubble>
-        <Bubble side="user">Yes, and classify it for compliance.</Bubble>
-        <Bubble side="bot">
-          Reminder queued. Classified as{" "}
-          <span className="font-semibold">Trade receivable — domestic</span>.
-        </Bubble>
-      </div>
-      <div className="mt-3 flex flex-wrap gap-1.5">
-        <Pill tone="brand">CRM retrieval</Pill>
-        <Pill tone="brand">Document processing</Pill>
-        <Pill tone="pass">Moderation active</Pill>
-      </div>
-    </AppFrame>
-  );
-}
-
-/**
- * ConnectSiddhi on WhatsApp: an Arabic question by voice note, an Arabic answer, then a
- * low-confidence handover to a live agent with an auto-created ticket. Every element is
- * a feature from the product deck (bilingual, voice, confidence-based escalation,
- * auto-ticketing) — nothing here claims more.
- */
-export function ConnectSiddhiVisual() {
-  return (
-    <AppFrame title="ConnectSiddhi — WhatsApp">
-      <div className="space-y-2.5">
-        <div data-live-step="" className="flex justify-end">
-          <p className="rounded-2xl rounded-br-sm bg-brand/15 px-3 py-2 text-xs text-ink">
-            <span aria-hidden="true">🎤</span> Voice note · 0:07
-          </p>
-        </div>
-        <p data-live-step="" className="text-right text-[11px] text-muted">
-          Transcribed · Arabic detected
-        </p>
-        <div data-live-step="" className="flex justify-end">
-          <p
-            lang="ar"
-            dir="rtl"
-            className="max-w-[85%] rounded-2xl rounded-br-sm bg-brand/15 px-3 py-2 text-xs text-ink"
-          >
-            ما هي رسوم البرنامج؟
-          </p>
-        </div>
-        <div data-live-step="" className="flex justify-start">
-          <p
-            lang="ar"
-            dir="rtl"
-            className="max-w-[85%] rounded-2xl rounded-bl-sm border border-border bg-surface-2 px-3 py-2 text-xs text-ink"
-          >
-            يمكنني مساعدتك في الرسوم والقبول. هل تريد التحدث مع أحد موظفينا؟
-          </p>
-        </div>
-        <div data-live-step="" className="rounded-lg border border-border-strong bg-surface-2 px-3 py-2 text-[11px] text-ink">
-          Confidence 0.42 — handed to an agent with the full conversation
-        </div>
-      </div>
-      <div className="mt-3 flex flex-wrap gap-1.5">
-        <Pill tone="brand">WhatsApp Business API</Pill>
-        <Pill tone="brand">Arabic + English</Pill>
-        <Pill tone="pass">Ticket FD-2291 · Finance</Pill>
-      </div>
-    </AppFrame>
-  );
-}
-
-function Bubble({
-  side,
-  children,
-}: {
-  side: "user" | "bot";
-  children: React.ReactNode;
-}) {
-  return (
-    <div data-live-step="" className={side === "user" ? "flex justify-end" : "flex justify-start"}>
-      <p
-        className={
-          side === "user"
-            ? "max-w-[85%] rounded-2xl rounded-br-sm bg-brand/15 px-3 py-2 text-xs text-ink"
-            : "max-w-[85%] rounded-2xl rounded-bl-sm border border-border bg-surface-2 px-3 py-2 text-xs text-ink"
-        }
-      >
-        {children}
-      </p>
-    </div>
   );
 }
 
@@ -331,6 +194,48 @@ export function ProSiddhiVisual() {
         ))}
       </div>
       <p className="mt-2 text-[11px] text-muted">English &amp; हिन्दी · pay per unlock</p>
+    </AppFrame>
+  );
+}
+
+/** Every element is a feature from the VigilSiddhi deck: PPE and hygiene rules, evidence
+ *  snapshot, severity, acknowledgement, on-site processing. */
+export function VigilSiddhiVisual() {
+  const checks = [
+    ["Hair cap", "pass"],
+    ["Face mask", "pass"],
+    ["Gloves", "warn"],
+    ["Hand-wash duration", "pass"],
+  ] as const;
+  return (
+    <AppFrame title="VigilSiddhi — kitchen, camera 02">
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-[11px] font-medium text-muted">Active zone</p>
+          <p className="truncate text-sm font-bold text-ink">Preparation area</p>
+        </div>
+        <Pill tone="brand">Live monitoring</Pill>
+      </div>
+      <div className="mt-3 rounded-xl border border-border px-3">
+        {checks.map(([label, tone]) => (
+          <Row key={label}>
+            <span className="min-w-0 truncate text-xs text-ink">{label}</span>
+            <Pill tone={tone}>{tone === "pass" ? "Compliant" : "Missing"}</Pill>
+          </Row>
+        ))}
+      </div>
+      <div
+        data-live-step=""
+        className="mt-3 flex items-center justify-between gap-3 rounded-lg bg-surface-2 px-3 py-2"
+      >
+        <span className="min-w-0 truncate text-[11px] text-ink">
+          Alert raised — snapshot saved
+        </span>
+        <Pill tone="warn">Acknowledge</Pill>
+      </div>
+      <p className="mt-2 text-[11px] text-muted">
+        Processed on site · no face recognition
+      </p>
     </AppFrame>
   );
 }

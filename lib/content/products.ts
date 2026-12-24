@@ -15,6 +15,9 @@
  * retired Cloud Services & Testing practice into AI & Automation), Ethics Intelligence →
  * ShieldSiddhi. Savant AI was removed. The taglines are Nazir's own one-line descriptions.
  * The old addresses forward to the new ones — see `public/products/`.
+ *
+ * 2026-12-25, at Nazir's direction: NodeSiddhi, SmartSiddhi and ConnectSiddhi removed (their
+ * addresses forward to `/products/`), AgentSiddhi first, VigilSiddhi added last.
  */
 
 import type { CategorySlug } from "./taxonomy";
@@ -50,7 +53,7 @@ export interface Product {
   features: ProductFeature[];
   /** Business outcomes. Empty where the deck states none — never padded. */
   outcomes: ProductFeature[];
-  /** Headline numbers, shown as a stats band. Only the three products whose decks state
+  /** Headline numbers, shown as a stats band. Only products whose decks state
    *  real measured figures carry one — the rest deliberately have none rather than a band
    *  padded with counts of their own bullet points. */
   stats?: ProductStat[];
@@ -65,6 +68,52 @@ export interface Product {
 }
 
 export const PRODUCTS: Product[] = [
+  {
+    slug: "agentsiddhi",
+    image: "prod-agentsiddhi",
+    name: "AgentSiddhi",
+    category: "ai-automation",
+    capability: "AI-driven automation",
+    tagline: "Goal-oriented autonomous AI agent platform.",
+    summary:
+      "AgentSiddhi is an enterprise intelligence, governance, and agentic execution platform — combining enterprise discovery, digital-twin modelling, knowledge-graph intelligence, and governed agentic execution in a single operating environment.",
+    problem:
+      "Traditional automation works when a process is known and its steps can be listed in advance. It struggles when the goal is known but the execution path varies with data and conditions discovered at runtime. That gap is where manual effort concentrates — people moving between applications, interpreting information, investigating exceptions, and applying policy.",
+    features: [
+      {
+        title: "Enterprise discovery",
+        description:
+          "Maps the applications, workflows, and dependencies already in place.",
+      },
+      {
+        title: "Digital twin",
+        description:
+          "Models operations so changes can be reasoned about before they are made.",
+      },
+      {
+        title: "Knowledge graph intelligence",
+        description:
+          "Connects systems, policies, and processes into queryable context.",
+      },
+      {
+        title: "Agentic execution",
+        description:
+          "Pursues goals across systems, adapting the path based on what it finds.",
+      },
+      {
+        title: "Governance & compliance",
+        description:
+          "Policy enforcement and compliance automation with execution traceability.",
+      },
+      {
+        title: "Executive visibility",
+        description: "Operational transparency across the estate.",
+      },
+    ],
+    outcomes: [],
+    demoUrl: null,
+    deckPage: "product deck — not in the portfolio deck",
+  },
   {
     slug: "auditsiddhi",
     image: "prod-auditsiddhi",
@@ -115,248 +164,6 @@ export const PRODUCTS: Product[] = [
     },
     demoUrl: null,
     deckPage: "p8",
-  },
-  {
-    slug: "nodesiddhi",
-    stats: [
-      { value: "80%", label: "Less AI development effort" },
-    ],
-    image: "prod-nodesiddhi",
-    name: "NodeSiddhi",
-    category: "ai-automation",
-    capability: "AI-driven automation",
-    tagline: "Build, deploy and govern AI agents at scale.",
-    summary:
-      "NodeSiddhi lets organisations rapidly build, deploy, orchestrate, and govern intelligent AI agents at scale — combining multi-agent orchestration, autonomous decision-making, human oversight, and enterprise integration in one platform.",
-    problem:
-      "AI agents are straightforward to prototype and difficult to operate. Getting them into production means solving orchestration, governance, human oversight, and integration — usually rebuilt from scratch for every use case.",
-    features: [
-      {
-        title: "Knowledge agent",
-        description: "Manages memory and context across tasks.",
-      },
-      {
-        title: "Format detection agent",
-        description: "Identifies data structures automatically.",
-      },
-      {
-        title: "Schema intelligence agent",
-        description: "Maps incoming data to business models.",
-      },
-      {
-        title: "Human governance agent",
-        description: "Handles approval and oversight checkpoints.",
-      },
-      {
-        title: "Validation agent",
-        description: "Performs quality and compliance checks.",
-      },
-      {
-        title: "Orchestration agent",
-        description: "Coordinates workflows across the other agents.",
-      },
-    ],
-    outcomes: [
-      {
-        title: "Up to 80% less AI development effort",
-        description: "Reusable templates replace bespoke build-out.",
-      },
-      {
-        title: "Faster deployment",
-        description: "Reusable templates shorten time to production.",
-      },
-      {
-        title: "Model flexibility",
-        description: "Supports OpenAI, Gemini, Claude, and open-source models.",
-      },
-      {
-        title: "RAG-powered knowledge management",
-        description: "Grounded retrieval built into the platform.",
-      },
-      {
-        title: "Cloud-agnostic, API-first",
-        description: "Deploys against your existing cloud and systems.",
-      },
-    ],
-    demoUrl: null,
-    deckPage: "p9",
-  },
-  {
-    slug: "agentsiddhi",
-    image: "prod-agentsiddhi",
-    name: "AgentSiddhi",
-    category: "ai-automation",
-    capability: "AI-driven automation",
-    tagline: "Goal-oriented autonomous AI agent platform.",
-    summary:
-      "AgentSiddhi is an enterprise intelligence, governance, and agentic execution platform — combining enterprise discovery, digital-twin modelling, knowledge-graph intelligence, and governed agentic execution in a single operating environment.",
-    problem:
-      "Traditional automation works when a process is known and its steps can be listed in advance. It struggles when the goal is known but the execution path varies with data and conditions discovered at runtime. That gap is where manual effort concentrates — people moving between applications, interpreting information, investigating exceptions, and applying policy.",
-    features: [
-      {
-        title: "Enterprise discovery",
-        description:
-          "Maps the applications, workflows, and dependencies already in place.",
-      },
-      {
-        title: "Digital twin",
-        description:
-          "Models operations so changes can be reasoned about before they are made.",
-      },
-      {
-        title: "Knowledge graph intelligence",
-        description:
-          "Connects systems, policies, and processes into queryable context.",
-      },
-      {
-        title: "Agentic execution",
-        description:
-          "Pursues goals across systems, adapting the path based on what it finds.",
-      },
-      {
-        title: "Governance & compliance",
-        description:
-          "Policy enforcement and compliance automation with execution traceability.",
-      },
-      {
-        title: "Executive visibility",
-        description: "Operational transparency across the estate.",
-      },
-    ],
-    outcomes: [],
-    demoUrl: null,
-    deckPage: "product deck — not in the portfolio deck",
-  },
-  {
-    slug: "smartsiddhi",
-    image: "prod-smartsiddhi",
-    name: "SmartSiddhi",
-    category: "ai-automation",
-    capability: "AI-integrated ecosystem",
-    tagline: "Conversational AI assistant.",
-    summary:
-      "A conversational platform that handles multi-turn guidance, extracts data from documents, retrieves from connected systems, and classifies business activity for compliance — with protection and moderation built in rather than bolted on.",
-    problem:
-      "Self-service works only when the assistant can actually complete the task. Most stop at answering questions, leaving the work — retrieving the record, reading the document, classifying the activity — to a person.",
-    features: [
-      {
-        title: "Conversational AI",
-        description: "Natural language, multi-turn guidance.",
-      },
-      {
-        title: "Document processing",
-        description: "Auto-extracts data from submitted documents.",
-      },
-      {
-        title: "CRM integration",
-        description: "Seamless retrieval from connected systems.",
-      },
-      {
-        title: "Compliance validation",
-        description: "Classifies business activities against policy.",
-      },
-    ],
-    outcomes: [
-      {
-        title: "Faster task execution",
-        description: "AI-driven automation shortens the path to done.",
-      },
-      { title: "Fewer human errors", description: "Consistent handling every time." },
-      { title: "24/7 self-service support", description: "No queue, no office hours." },
-      { title: "Automated mappings", description: "Classification without manual lookup." },
-    ],
-    coverage: {
-      heading: "Security & safety",
-      groups: [
-        {
-          label: "Built in",
-          items: [
-            "Automatic protection",
-            "Prompt injection protection",
-            "Content moderation",
-            "Regulatory compliance for restricted industries",
-          ],
-        },
-      ],
-    },
-    demoUrl: null,
-    deckPage: "p6",
-  },
-  {
-    /* From the product deck "AI-Powered Chatbot for Qatar Aeronautical Academy (QAA)",
-       2026-10. That deck is one client's deployment; the client is NOT named on the site
-       until Nazir confirms it may be, so "students" is generalised to "users" and
-       "hosted in Qatar" to in-country hosting. Every other claim is the deck's. */
-    slug: "connectsiddhi",
-    image: "prod-connectsiddhi",
-    name: "ConnectSiddhi",
-    category: "ai-automation",
-    capability: "AI-integrated ecosystem",
-    tagline: "Agentic AI and WhatsApp API integration.",
-    summary:
-      "A bilingual conversational AI platform that runs on WhatsApp, through the Business API, and on your website. It answers in Arabic and English, by text or voice, from a governed knowledge base, verifies who it is talking to when it needs to, and hands the conversation to a live agent — with the full context — when it is not confident.",
-    problem:
-      "Service teams are overwhelmed by the same questions asked again and again. Responses slow down at peak periods, there is no support after hours, and the answer someone gets depends on which channel they asked on.",
-    features: [
-      {
-        title: "Bilingual and voice-first",
-        description:
-          "Arabic and English, automatic language detection, and voice messages transcribed across Arabic dialects.",
-      },
-      {
-        title: "WhatsApp and web",
-        description: "One assistant on the WhatsApp Business API and embedded on your website.",
-      },
-      {
-        title: "Intent matching",
-        description:
-          "Menus and free text together, with LLM intent matching over a decision tree your team keeps in Excel.",
-      },
-      {
-        title: "Confidence-based escalation",
-        description:
-          "Low-confidence questions go to a live agent on WhatsApp, with the full conversation attached.",
-      },
-      {
-        title: "Auto-ticketing",
-        description: "Requests are ticketed and routed to the right team through Freshdesk or email.",
-      },
-      {
-        title: "Operations dashboard",
-        description: "Queues, agent load, SLAs, satisfaction and compliance in one place.",
-      },
-    ],
-    outcomes: [
-      {
-        title: "Answers around the clock",
-        description: "Instant AI answers at any hour, with after-hours queuing for anything that needs a person.",
-      },
-      {
-        title: "One consistent answer",
-        description: "A shared, governed knowledge base behind every channel.",
-      },
-      {
-        title: "Knowledge that improves",
-        description: "Confidence scoring, supervisor review and continuous learning close gaps over time.",
-      },
-    ],
-    coverage: {
-      heading: "Security & compliance",
-      groups: [
-        {
-          label: "Built in",
-          items: [
-            "In-country hosting on GCP",
-            "Identity verification",
-            "Role-based access control",
-            "Full audit logging",
-            "WhatsApp Business API compliance",
-          ],
-        },
-      ],
-    },
-    demoUrl: null,
-    deckPage: "product deck — AI-powered chatbot (QAA), 2026-10",
   },
   {
     slug: "shieldsiddhi",
@@ -578,6 +385,69 @@ export const PRODUCTS: Product[] = [
     demoUrl: null,
     deckPage: "product deck — not in the portfolio deck",
   },
+  {
+    /* From the VigilSiddhi product deck, 2026-11. The deck says its kitchen and dining
+       application is implemented and demonstrated, and that other industries are
+       configured and validated in a pilot, so nothing here says "in production". Its
+       accuracy figures come from clean demo videos and are deliberately not used. */
+    slug: "vigilsiddhi",
+    name: "VigilSiddhi",
+    category: "ai-automation",
+    capability: "AI-integrated ecosystem",
+    tagline: "Vision AI platform.",
+    summary:
+      "VigilSiddhi turns the cameras you already have into real-time visual intelligence for safety, compliance and operations. It detects events on site, raises an alert with evidence, and records how each one was resolved. It starts with kitchen and dining operations and is configured for other industries.",
+    problem:
+      "Most enterprise cameras record footage that nobody reviews until after an incident. Safety gaps, hygiene lapses and process exceptions are captured on video and still go unnoticed at the time they could be corrected.",
+    features: [
+      {
+        title: "PPE compliance",
+        description: "Detects missing hair caps, masks, gloves and aprons in real time.",
+      },
+      {
+        title: "Hand hygiene",
+        description: "Monitors hand-wash duration and applies entry rules to preparation areas.",
+      },
+      {
+        title: "Dining operations",
+        description: "Measures how long tables take to be cleared after guests leave.",
+      },
+      {
+        title: "Configurable rules",
+        description: "Cameras, zones, timing and thresholds are set for each site and use case.",
+      },
+      {
+        title: "Alert workflow",
+        description:
+          "Captures a snapshot, grades severity, and tracks acknowledgement and resolution.",
+      },
+      {
+        title: "Dashboards and reports",
+        description: "Hygiene scores, trends and Excel export for compliance records.",
+      },
+    ],
+    outcomes: [],
+    coverage: {
+      heading: "Privacy and control",
+      groups: [
+        {
+          label: "Built in",
+          items: [
+            "On-site edge processing",
+            "No face recognition",
+            "Configurable evidence retention",
+            "Full audit trail for every alert",
+          ],
+        },
+        {
+          label: "Works with",
+          items: ["Existing IP cameras", "RTSP streams", "NVR systems"],
+        },
+      ],
+    },
+    demoUrl: null,
+    deckPage: "product deck — VigilSiddhi, 2026-11",
+  },
 ];
 
 export const PRODUCT_SLUGS = PRODUCTS.map((p) => p.slug);
@@ -585,8 +455,7 @@ export const PRODUCT_SLUGS = PRODUCTS.map((p) => p.slug);
 /**
  * Products announced but not yet live. They are listed on `/products/` with a name, a
  * practice and one line, and nothing else: no page, no features, no claims, until a deck
- * or Nazir supplies them. ConnectSiddhi sat here until its deck arrived on 2026-10-07, and
- * IntentSiddhi until CloudSiddhi took its name the same day.
+ * or Nazir supplies them.
  */
 export interface UpcomingProduct {
   name: string;
@@ -595,7 +464,6 @@ export interface UpcomingProduct {
 }
 
 export const UPCOMING_PRODUCTS: UpcomingProduct[] = [
-  { name: "VigilSiddhi", category: "ai-automation", tagline: "Vision AI platform." },
   {
     name: "ApexSiddhi",
     category: "digital-platforms",
@@ -613,32 +481,24 @@ export function upcomingByCategory(category: CategorySlug): UpcomingProduct[] {
 }
 
 /**
- * The order the products are shown in when they are shown ONE AT A TIME, in a run —
- * chapter 04's horizontal traverse on the home page, and the focus run on the floor at
- * the top of `/products/`. It is not the file's order, and not a round-robin.
+ * The order the products are shown in when they are shown ONE AT A TIME, in a run — the
+ * horizontal traverse on the home page, and the focus run on the floor at the top of
+ * `/products/`.
  *
- * ROUND-ROBIN WAS WRONG AND IT TOOK SOMEBODY LOOKING AT IT TO SEE WHY: cycling the
- * practices spends the smaller one immediately, and the run finishes on a row of AI
- * products. The split is six AI & Automation and two Digital Platforms, so the two
- * Digital Platforms products are spaced to break the run.
- *
- * THE RULE THIS ENCODES, for whoever adds a product: never more than two from the same
- * practice in a row. With six against two the run cannot also end on the smaller
- * practice without putting three AI products together somewhere, and three in a row is
- * the worse of the two.
+ * AgentSiddhi leads and VigilSiddhi closes, at Nazir's direction (2026-12-25). Between
+ * them the two Digital Platforms products are spaced to break the run: never more than
+ * two from the same practice in a row, for whoever adds the next one.
  *
  * IT LIVES HERE RATHER THAN IN A COMPONENT because two pages run it, and two copies of an
  * order that carries an argument is two copies that can disagree.
  */
 const RUN_ORDER = [
+  "agentsiddhi", // AI & Automation
   "auditsiddhi", // AI & Automation
-  "connectsiddhi", // AI & Automation
   "shieldsiddhi", // Digital Platforms
-  "nodesiddhi", // AI & Automation
   "intentsiddhi", // AI & Automation
   "prosiddhi", // Digital Platforms
-  "agentsiddhi", // AI & Automation
-  "smartsiddhi", // AI & Automation
+  "vigilsiddhi", // AI & Automation
 ];
 
 /**

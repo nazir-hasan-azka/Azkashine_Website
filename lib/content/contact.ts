@@ -39,7 +39,7 @@ export const CONTACT = {
     subjectSuffix: "enquiry",
   },
   /* The old page listed nine products because it predated Community Connect being
-     removed. It maps `PRODUCTS` now, so the list is eight and cannot drift again. */
+     removed. It maps `PRODUCTS` now, so the list cannot drift again. */
   browse: {
     before: "Prefer to browse first? See",
     products: { label: "all products", href: "/products/" },

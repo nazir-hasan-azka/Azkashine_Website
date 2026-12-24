@@ -103,7 +103,7 @@ export default function ContactPage() {
               {CONTACT.enquiry.heading}
             </h3>
             <p className="ecard-lede">{CONTACT.enquiry.lede}</p>
-            {/* Eight, derived from `PRODUCTS`. The old site listed nine because it
+            {/* Derived from `PRODUCTS`. The old site listed nine because it
                 predated Community Connect being removed; a count nobody derives is a
                 count nobody updates. */}
             <ul className="ecard-list">
