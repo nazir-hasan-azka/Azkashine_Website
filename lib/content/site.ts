@@ -30,7 +30,7 @@ export const SITE = {
     },
   ],
   landline: "080-25301553",
-  phones: ["+91 9492062249", "+91 7026554789", "+966 582836442"],
+  phones: ["+91 9492062249", "+91 7026554789"],
   address: {
     lines: [
       "#73, 3rd Floor, Fountain Head Building",
