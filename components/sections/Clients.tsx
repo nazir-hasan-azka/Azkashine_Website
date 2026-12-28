@@ -12,7 +12,7 @@ import {
  * The line was a count, "15 partners across 7 countries", until 2026-12-25, when Nazir
  * replaced it with a statement.
  *
- * Each card carries the partner's country. Five across from 1024px, two below. FULL BRAND
+ * Each card carries the partner's country. Four across from 1024px, so eight make two even rows; two below. FULL BRAND
  * COLOUR, on the decision of 2026-09-06; each logo's width comes from its shape — see
  * `clients.ts`.
  *

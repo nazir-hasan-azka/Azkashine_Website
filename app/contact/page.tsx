@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Page, Section, SectionHead } from "@/components/site/Page";
 import { RouteHeader } from "@/components/site/RouteHeader";
-import { CONTACT, ENQUIRY_PRODUCTS } from "@/lib/content/contact";
+import { ContactForm } from "@/components/contact/ContactForm";
+import { CONTACT, ENQUIRY_PRODUCTS, ENQUIRY_TOPICS } from "@/lib/content/contact";
 import { SITE } from "@/lib/content/site";
 import { CRUMB_HOME } from "@/lib/content/company-pages";
 
@@ -26,12 +27,9 @@ const dial = (number: string) => `tel:${number.replace(/\s/g, "")}`;
 /**
  * Contact.
  *
- * NO FORM, AND THAT IS A DECISION — `lib/content/contact.ts` records it and this route
- * only honours it. The site is a static export with no server behind it, so a form
- * would need a third-party endpoint or would accept an enquiry and drop it, and a form
- * that silently swallows an enquiry is worse than no form. `mailto:` and `tel:` work
- * everywhere and land on a person. That is also why nothing on this page is a Client
- * Component: there is no state to hold.
+ * THE FORM COMES FIRST, from 2026-12-28 — `lib/content/contact.ts` records why there was
+ * none before and what changed. It is the page's one Client Component; everything else
+ * here is static, and `mailto:` and `tel:` still work everywhere and land on a person.
  *
  * NO CLOSING `<Cta />` EITHER. Every other inner route ends with "tell us what you are
  * trying to solve"; a "talk to us" block at the bottom of the page whose whole job is
@@ -51,7 +49,20 @@ export default function ContactPage() {
         lede={CONTACT.lede}
       />
 
-      <Section tone="paper" labelledBy="contact-heading">
+      <Section tone="paper" labelledBy="form-heading">
+        <SectionHead
+          id="form-heading"
+          title={CONTACT.form.heading}
+          lede={CONTACT.form.lede}
+        />
+        <ContactForm
+          copy={CONTACT.form}
+          topics={ENQUIRY_TOPICS}
+          fallbackEmail={SITE.emails[0].address}
+        />
+      </Section>
+
+      <Section tone="tint" labelledBy="contact-heading">
         <SectionHead id="contact-heading" title={CONTACT.detailsHeading} />
 
         <div className="contact-split">

@@ -27,7 +27,7 @@ import { SERVICES } from "@/lib/content/services";
  * the scroll for 4 screens rather than the film's 8, and never on a phone.
  */
 
-const TINTS = ["cyan", "blue"] as const;
+const TINTS = ["cyan", "blue", "deep"] as const;
 
 /** "a, b, c and d" — a list read as a sentence. */
 function listOf(items: string[]): string {
@@ -48,19 +48,18 @@ export function HomeBody() {
       <TraceCanvas />
       <Hero />
 
-      {/* What we do — the two practices, side by side. */}
+      {/* What we do — the three practices, side by side, as on the Technical portfolio slide. */}
       <Section tone="paper" labelledBy="hp-what">
         <SectionHead
           id="hp-what"
           eyebrow={HOME_PAGE.whatWeDo.eyebrow}
-          title={HOME_PAGE.whatWeDo.title}
         />
         <div className="hp-practices reveal-group">
           {CATEGORIES.map((category, i) => (
             <article
               key={category.slug}
               className="hp-practice"
-              data-tint={TINTS[i % 2]}
+              data-tint={TINTS[i % TINTS.length]}
             >
               <h3 className="hp-practice-name">{category.name}</h3>
               <p className="hp-practice-tagline">{category.tagline}</p>

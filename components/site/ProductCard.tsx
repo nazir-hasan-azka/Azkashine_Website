@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CATEGORY_BY_SLUG } from "@/lib/content/taxonomy";
-import { PRODUCTS_PAGE } from "@/lib/content/routes";
+import { PRODUCTS_PAGE, comingLabel } from "@/lib/content/routes";
 import type { Product } from "@/lib/content/products";
 
 /**
@@ -22,6 +22,9 @@ export function ProductCard({ product }: { product: Product }) {
     <article className="pcard">
       <div className="pcard-top">
         <span className="pcard-cat">{category.navLabel}</span>
+        {product.launch && (
+          <span className="pp-soon-tag">{comingLabel(product.launch)}</span>
+        )}
       </div>
 
       <h3 className="pcard-name">

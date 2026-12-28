@@ -43,6 +43,19 @@ jobs:
         env:
           NEXT_PUBLIC_SITE_ENV: production
 
+      # The contact form's settings: the Resend key and who receives enquiries, from the
+      # repository's secrets, never from the repository, which is public. The file opens
+      # with `<?php exit; ?>` so it prints nothing if requested, and public/api/.htaccess
+      # refuses it too. A missing secret stops the deploy rather than shipping a form that
+      # cannot send. See public/api/contact.php.
+      - name: Write contact form settings
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          CONTACT_TO: ${{ secrets.CONTACT_TO }}
+        run: |
+          test -n "$RESEND_API_KEY" && test -n "$CONTACT_TO"
+          node -e "require('fs').writeFileSync('out/api/contact-config.php', '<?php exit; ?>\n' + JSON.stringify({ key: process.env.RESEND_API_KEY, to: process.env.CONTACT_TO.split(',').map((s) => s.trim()).filter(Boolean) }))"
+
       # There is no backup-and-rollback step. The one this replaces never worked: the FTP
       # action only uploads, so its "backup" failed with ENOENT on every run. Rolling back
       # is `git revert <sha>` and a push.

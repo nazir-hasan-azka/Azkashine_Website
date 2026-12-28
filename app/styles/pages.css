@@ -231,9 +231,8 @@
 }
 
 /* ── Contact ────────────────────────────────────────────────────────────────
-   No form, and that is a decision rather than an omission — `lib/content/contact.ts`
-   records it. A static export has no server behind it, so a form would either need a
-   third-party endpoint or would swallow the enquiry silently. */
+   The form comes first (from 2026-12-28; `lib/content/contact.ts` records why there was
+   none before), then the details. */
 
 .contact-split {
   display: grid;
@@ -418,6 +417,114 @@
   .contact-split {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   }
+}
+
+/* ── The contact form ────────────────────────────────────────────────────
+   Two fields a row from 640px, one below. Inputs are white on the paper, like the
+   enquiry card, with the 2.75rem target every other control on the site has. */
+.cform {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 46rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.cform-row {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .cform-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.cform-field {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.cform-label {
+  font-size: var(--text-body-sm);
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.cform-field input,
+.cform-field select,
+.cform-field textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 10px;
+  background: #ffffff;
+  font: inherit;
+  font-size: var(--text-body);
+  color: var(--color-ink);
+  transition: border-color var(--dur-fast) linear;
+}
+
+.cform-field textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.cform-field input:hover,
+.cform-field select:hover,
+.cform-field textarea:hover {
+  border-color: var(--color-blue-500);
+}
+
+.cform-field input:focus-visible,
+.cform-field select:focus-visible,
+.cform-field textarea:focus-visible {
+  border-color: var(--color-blue-700);
+  outline: 2px solid var(--color-blue-700);
+  outline-offset: 1px;
+}
+
+/* The honeypot. Off screen rather than `display: none`, which some bots read as a sign
+   to leave a field alone. */
+.cform-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.cform-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.cform-foot .cta-btn {
+  cursor: pointer;
+}
+
+.cform-foot .cta-btn:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.cform-note {
+  font-size: var(--text-body-sm);
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.cform-note[data-status="sent"] {
+  color: var(--color-ink);
+}
+
+.cform-note a {
+  color: var(--color-blue-700);
+  text-decoration: underline;
 }
 
 /* ── Narrow screens, after the rules they override ──────────────────────── */

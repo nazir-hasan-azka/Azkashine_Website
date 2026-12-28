@@ -1,5 +1,5 @@
 /**
- * The Azkashine products: the live ones with a page each, and the ones coming soon.
+ * The Azkashine products, each with a page: the live ones, and the ones with a launch month.
  *
  * Facts, figures, and capability lists come from the corporate portfolio deck; the
  * `deckPage` field records provenance so any claim can be traced back. Two products
@@ -18,6 +18,16 @@
  *
  * 2026-12-25, at Nazir's direction: NodeSiddhi, SmartSiddhi and ConnectSiddhi removed (their
  * addresses forward to `/products/`), AgentSiddhi first, VigilSiddhi added last.
+ *
+ * 2026-12-28, at Nazir's direction: three practices, as on the Technical portfolio slide.
+ * ShieldSiddhi removed (its addresses forward to `/products/`); IntentSiddhi and
+ * AuditSiddhi moved to Platform Engineering; TahlilSiddhi announced for January 2027;
+ * ApexSiddhi and GateSiddhi withdrawn.
+ *
+ * Later the same day: TahlilSiddhi is Savant AI renamed, and has its page back, written
+ * from the SAVANT product deck and marked "Coming January 2027" until it launches.
+ * `/products/savant-ai/` forwards to it. AgentSiddhi and ProSiddhi carry captured screens
+ * of the running products for the home page's run.
  */
 
 import type { CategorySlug } from "./taxonomy";
@@ -63,17 +73,40 @@ export interface Product {
   demoUrl: string | null;
   /** Banner image in /public/img (without extension), taken from the product's own deck. */
   image?: string;
+  /** Captured screens of the running product, shown on the home page's run in place of
+   *  the coded interface. Each one is checked for customer and personal data first. */
+  screens?: ProductScreen[];
+  /** Set while a product is announced but not yet live: "January 2027", shown as
+   *  "Coming January 2027". It keeps the product out of the counts, the footer and the
+   *  floor on `/products/`, which show live products only. */
+  launch?: string;
   /** Provenance for every claim on the page. */
   deckPage: string;
+}
+
+export interface ProductScreen {
+  /** Path under /public. */
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
 }
 
 export const PRODUCTS: Product[] = [
   {
     slug: "agentsiddhi",
     image: "prod-agentsiddhi",
+    screens: [
+      {
+        src: "/img/screens/agentsiddhi-llm-catalog.webp",
+        alt: "The AgentSiddhi LLM catalogue, where the platform administrator chooses which AI providers and models every company on the platform can use.",
+        width: 1440,
+        height: 750,
+      },
+    ],
     name: "AgentSiddhi",
     category: "ai-automation",
-    capability: "AI-driven automation",
+    capability: "Agentic AI platform",
     tagline: "Goal-oriented autonomous AI agent platform.",
     summary:
       "AgentSiddhi is an enterprise intelligence, governance, and agentic execution platform — combining enterprise discovery, digital-twin modelling, knowledge-graph intelligence, and governed agentic execution in a single operating environment.",
@@ -115,197 +148,91 @@ export const PRODUCTS: Product[] = [
     deckPage: "product deck — not in the portfolio deck",
   },
   {
-    slug: "auditsiddhi",
-    image: "prod-auditsiddhi",
-    name: "AuditSiddhi",
+    /* From the VigilSiddhi product deck, 2026-11. The deck says its kitchen and dining
+       application is implemented and demonstrated, and that other industries are
+       configured and validated in a pilot, so nothing here says "in production". Its
+       accuracy figures come from clean demo videos and are deliberately not used. */
+    slug: "vigilsiddhi",
+    name: "VigilSiddhi",
     category: "ai-automation",
-    capability: "AI-driven automation",
-    tagline: "Data-driven audit intelligence.",
+    capability: "AI-integrated ecosystem",
+    tagline: "Vision AI platform.",
     summary:
-      "AuditSiddhi automates the entire financial reporting lifecycle — document validation, data extraction, taxonomy mapping, XBRL generation, and regulator-ready submission — with page-level evidence traceability at every step.",
+      "VigilSiddhi turns the cameras you already have into real-time visual intelligence for safety, compliance and operations. It detects events on site, raises an alert with evidence, and records how each one was resolved. It starts with kitchen and dining operations and is configured for other industries.",
     problem:
-      "Financial statements are still reviewed manually, page by page. XBRL preparation needs specialist expertise, and filing errors lead to rejection, resubmission, and penalties — while regulatory obligations across the GCC keep expanding.",
+      "Most enterprise cameras record footage that nobody reviews until after an incident. Safety gaps, hygiene lapses and process exceptions are captured on video and still go unnoticed at the time they could be corrected.",
     features: [
       {
-        title: "Document intelligence",
-        description:
-          "Processes PDFs, scanned files, and Excel in Arabic and English; extracts revenue, balance sheet, cash flow, and auditor data automatically.",
+        title: "PPE compliance",
+        description: "Detects missing hair caps, masks, gloves and aprons in real time.",
       },
       {
-        title: "Compliance validation",
-        description:
-          "Detects missing disclosures, inconsistencies, and violations against regulatory and business rules.",
+        title: "Hand hygiene",
+        description: "Monitors hand-wash duration and applies entry rules to preparation areas.",
       },
       {
-        title: "XBRL generation",
-        description:
-          "Auto-generates regulator-ready XBRL packages with multi-country taxonomy support.",
+        title: "Dining operations",
+        description: "Measures how long tables take to be cleared after guests leave.",
       },
       {
-        title: "Evidence traceability",
+        title: "Configurable rules",
+        description: "Cameras, zones, timing and thresholds are set for each site and use case.",
+      },
+      {
+        title: "Alert workflow",
         description:
-          "Page-level source traceability, evidence highlighting, and audit-ready validation workflows.",
+          "Captures a snapshot, grades severity, and tracks acknowledgement and resolution.",
+      },
+      {
+        title: "Dashboards and reports",
+        description: "Hygiene scores, trends and Excel export for compliance records.",
       },
     ],
     outcomes: [],
     coverage: {
-      heading: "Regulatory coverage",
+      heading: "Privacy and control",
       groups: [
         {
-          label: "Saudi Arabia",
-          items: ["Qawaem", "Tadawul", "SOCPA", "CMA", "SAMA", "IFRS"],
+          label: "Built in",
+          items: [
+            "On-site edge processing",
+            "No face recognition",
+            "Configurable evidence retention",
+            "Full audit trail for every alert",
+          ],
         },
-        { label: "Qatar", items: ["Q-Disclosure", "IFRS reporting"] },
         {
-          label: "International",
-          items: ["SEC EDGAR", "MCA India", "ESEF Europe"],
+          label: "Works with",
+          items: ["Existing IP cameras", "RTSP streams", "NVR systems"],
         },
       ],
     },
     demoUrl: null,
-    deckPage: "p8",
-  },
-  {
-    slug: "shieldsiddhi",
-    image: "prod-shieldsiddhi",
-    name: "ShieldSiddhi",
-    category: "digital-platforms",
-    capability: "AI-enabled platforms",
-    tagline: "Anonymity-guaranteed whistleblower tool.",
-    summary:
-      "A whistleblowing and ethics platform built for privacy, security, and trust. Reports are fully anonymous, communication stays encrypted in both directions, and AI handles risk detection, case analysis, and prioritisation from the first signal.",
-    problem:
-      "Organisations struggle to build reporting channels employees genuinely trust, so misconduct goes unreported. Identities leak through email and phone trails, manual triage stalls cases for weeks, and low participation leaves real compliance risk undetected.",
-    features: [
-      {
-        title: "Smart risk detection",
-        description: "Surfaces emerging risk from incoming reports.",
-      },
-      {
-        title: "Threat intelligence",
-        description: "Correlates signals across cases.",
-      },
-      {
-        title: "Intelligent case analysis",
-        description: "Reduces case review and triage effort.",
-      },
-      {
-        title: "Pattern recognition engine",
-        description: "Identifies repeat behaviour across time and teams.",
-      },
-      {
-        title: "AI-based case prioritisation",
-        description: "Ranks cases so the serious ones move first.",
-      },
-      {
-        title: "Predictive compliance intelligence",
-        description: "Anticipates where compliance gaps are forming.",
-      },
-    ],
-    outcomes: [
-      {
-        title: "Detect risks earlier",
-        description: "Identify misconduct before it becomes a major incident.",
-      },
-      {
-        title: "Faster investigations",
-        description: "AI reduces case review and triage effort.",
-      },
-      {
-        title: "Stronger compliance",
-        description: "Improved regulatory readiness and governance maturity.",
-      },
-      {
-        title: "Organisational trust",
-        description: "A safe, secure reporting channel for employees.",
-      },
-      {
-        title: "Reduced financial and reputational risk",
-        description: "Issues addressed proactively.",
-      },
-      {
-        title: "Better ethics culture",
-        description: "Transparency, accountability, and responsible behaviour.",
-      },
-    ],
-    coverage: {
-      heading: "Compliance & governance",
-      groups: [
-        {
-          label: "Aligned to",
-          items: [
-            "EU Whistleblower Directive",
-            "ISO 37002",
-            "Anti-bribery & ethics programmes",
-            "Corporate governance frameworks",
-          ],
-        },
-        {
-          label: "Controls",
-          items: [
-            "Complete audit trails",
-            "Role-based access control",
-            "Data retention policies",
-            "Governance dashboards",
-          ],
-        },
-        {
-          label: "Reporting & communication",
-          items: [
-            "100% anonymous submissions",
-            "No personal data collection",
-            "Secure access codes",
-            "End-to-end encryption",
-            "Anonymous two-way messaging",
-            "Real-time status tracking",
-          ],
-        },
-      ],
-    },
-    demoUrl: null,
-    deckPage: "p11–12",
-  },
-  {
-    slug: "intentsiddhi",
-    stats: [
-      { value: "10x", label: "Faster infrastructure onboarding" },
-    ],
-    image: "prod-intentsiddhi",
-    name: "IntentSiddhi",
-    category: "ai-automation",
-    capability: "AI-driven automation",
-    tagline: "Telecom services fulfilment intelligence platform.",
-    summary:
-      "Complete infrastructure lifecycle automation — from requirements and architecture design through policy validation, infrastructure-as-code, deployment, and audit generation. Each phase is handled by a specialised agent, with human approval checkpoints before critical actions.",
-    problem:
-      "Cloud provisioning cycles run long. Manual configuration produces inconsistent deployments, compliance is checked late, service activation slips, and nobody has visibility into onboarding progress — which raises cost and slows customer onboarding.",
-    features: [
-      { title: "Requirements", description: "Captures and structures the business request." },
-      { title: "Architecture", description: "Designs the target infrastructure." },
-      { title: "Policy check", description: "Validates against governance and compliance rules." },
-      { title: "IaC", description: "Generates infrastructure-as-code." },
-      { title: "Deploy", description: "Executes across AWS, Azure, and GCP." },
-    ],
-    outcomes: [
-      {
-        title: "10x faster",
-        description: "Infrastructure onboarding from weeks to hours.",
-      },
-      {
-        title: "Cost savings",
-        description: "Reduced manual effort and operational overhead.",
-      },
-      {
-        title: "Zero drift",
-        description: "Standardised, repeatable deployments.",
-      },
-    ],
-    demoUrl: null,
-    deckPage: "p14–15",
+    deckPage: "product deck — VigilSiddhi, 2026-11",
   },
   {
     slug: "prosiddhi",
     image: "prod-prosiddhi",
+    screens: [
+      {
+        src: "/img/screens/prosiddhi-job-feed.webp",
+        alt: "The ProSiddhi app job feed, searching open roles.",
+        width: 400,
+        height: 889,
+      },
+      {
+        src: "/img/screens/prosiddhi-applications.webp",
+        alt: "A job seeker’s applications in the ProSiddhi app, filtered by status.",
+        width: 400,
+        height: 889,
+      },
+      {
+        src: "/img/screens/prosiddhi-employer.webp",
+        alt: "The ProSiddhi employer dashboard: jobs posted, applications and their status.",
+        width: 400,
+        height: 889,
+      },
+    ],
     name: "ProSiddhi",
     category: "digital-platforms",
     capability: "Smart applications",
@@ -386,133 +313,212 @@ export const PRODUCTS: Product[] = [
     deckPage: "product deck — not in the portfolio deck",
   },
   {
-    /* From the VigilSiddhi product deck, 2026-11. The deck says its kitchen and dining
-       application is implemented and demonstrated, and that other industries are
-       configured and validated in a pilot, so nothing here says "in production". Its
-       accuracy figures come from clean demo videos and are deliberately not used. */
-    slug: "vigilsiddhi",
-    name: "VigilSiddhi",
-    category: "ai-automation",
-    capability: "AI-integrated ecosystem",
-    tagline: "Vision AI platform.",
+    slug: "intentsiddhi",
+    stats: [
+      { value: "10x", label: "Faster infrastructure onboarding" },
+    ],
+    image: "prod-intentsiddhi",
+    name: "IntentSiddhi",
+    category: "platform-engineering",
+    capability: "Cloud services",
+    tagline: "Telecom services fulfilment intelligence platform.",
     summary:
-      "VigilSiddhi turns the cameras you already have into real-time visual intelligence for safety, compliance and operations. It detects events on site, raises an alert with evidence, and records how each one was resolved. It starts with kitchen and dining operations and is configured for other industries.",
+      "Complete infrastructure lifecycle automation — from requirements and architecture design through policy validation, infrastructure-as-code, deployment, and audit generation. Each phase is handled by a specialised agent, with human approval checkpoints before critical actions.",
     problem:
-      "Most enterprise cameras record footage that nobody reviews until after an incident. Safety gaps, hygiene lapses and process exceptions are captured on video and still go unnoticed at the time they could be corrected.",
+      "Cloud provisioning cycles run long. Manual configuration produces inconsistent deployments, compliance is checked late, service activation slips, and nobody has visibility into onboarding progress — which raises cost and slows customer onboarding.",
+    features: [
+      { title: "Requirements", description: "Captures and structures the business request." },
+      { title: "Architecture", description: "Designs the target infrastructure." },
+      { title: "Policy check", description: "Validates against governance and compliance rules." },
+      { title: "IaC", description: "Generates infrastructure-as-code." },
+      { title: "Deploy", description: "Executes across AWS, Azure, and GCP." },
+    ],
+    outcomes: [
+      {
+        title: "10x faster",
+        description: "Infrastructure onboarding from weeks to hours.",
+      },
+      {
+        title: "Cost savings",
+        description: "Reduced manual effort and operational overhead.",
+      },
+      {
+        title: "Zero drift",
+        description: "Standardised, repeatable deployments.",
+      },
+    ],
+    demoUrl: null,
+    deckPage: "p14–15",
+  },
+  {
+    slug: "auditsiddhi",
+    image: "prod-auditsiddhi",
+    name: "AuditSiddhi",
+    category: "platform-engineering",
+    capability: "Quality engineering",
+    tagline: "Data-driven audit intelligence.",
+    summary:
+      "AuditSiddhi automates the entire financial reporting lifecycle — document validation, data extraction, taxonomy mapping, XBRL generation, and regulator-ready submission — with page-level evidence traceability at every step.",
+    problem:
+      "Financial statements are still reviewed manually, page by page. XBRL preparation needs specialist expertise, and filing errors lead to rejection, resubmission, and penalties — while regulatory obligations across the GCC keep expanding.",
     features: [
       {
-        title: "PPE compliance",
-        description: "Detects missing hair caps, masks, gloves and aprons in real time.",
-      },
-      {
-        title: "Hand hygiene",
-        description: "Monitors hand-wash duration and applies entry rules to preparation areas.",
-      },
-      {
-        title: "Dining operations",
-        description: "Measures how long tables take to be cleared after guests leave.",
-      },
-      {
-        title: "Configurable rules",
-        description: "Cameras, zones, timing and thresholds are set for each site and use case.",
-      },
-      {
-        title: "Alert workflow",
+        title: "Document intelligence",
         description:
-          "Captures a snapshot, grades severity, and tracks acknowledgement and resolution.",
+          "Processes PDFs, scanned files, and Excel in Arabic and English; extracts revenue, balance sheet, cash flow, and auditor data automatically.",
       },
       {
-        title: "Dashboards and reports",
-        description: "Hygiene scores, trends and Excel export for compliance records.",
+        title: "Compliance validation",
+        description:
+          "Detects missing disclosures, inconsistencies, and violations against regulatory and business rules.",
+      },
+      {
+        title: "XBRL generation",
+        description:
+          "Auto-generates regulator-ready XBRL packages with multi-country taxonomy support.",
+      },
+      {
+        title: "Evidence traceability",
+        description:
+          "Page-level source traceability, evidence highlighting, and audit-ready validation workflows.",
       },
     ],
     outcomes: [],
     coverage: {
-      heading: "Privacy and control",
+      heading: "Regulatory coverage",
       groups: [
         {
-          label: "Built in",
-          items: [
-            "On-site edge processing",
-            "No face recognition",
-            "Configurable evidence retention",
-            "Full audit trail for every alert",
-          ],
+          label: "Saudi Arabia",
+          items: ["Qawaem", "Tadawul", "SOCPA", "CMA", "SAMA", "IFRS"],
         },
+        { label: "Qatar", items: ["Q-Disclosure", "IFRS reporting"] },
         {
-          label: "Works with",
-          items: ["Existing IP cameras", "RTSP streams", "NVR systems"],
+          label: "International",
+          items: ["SEC EDGAR", "MCA India", "ESEF Europe"],
         },
       ],
     },
     demoUrl: null,
-    deckPage: "product deck — VigilSiddhi, 2026-11",
+    deckPage: "p8",
+  },
+  {
+    slug: "tahlilsiddhi",
+    name: "TahlilSiddhi",
+    category: "digital-platforms",
+    capability: "Data governance & ETL",
+    launch: "January 2027",
+    tagline: "AI dynamic intelligence platform.",
+    summary:
+      "TahlilSiddhi turns a CSV file into an analytics dashboard built for its industry, with no configuration. It identifies the domain from the column names, chooses the metrics that domain tracks, draws the charts, and answers questions about the data in plain language.",
+    problem:
+      "Most organisations have data but not insight. Exports pile up from ERP, POS, CRM, payroll and logistics systems, and turning them into something readable takes skilled analysts, expensive BI tools or hours in a spreadsheet. Even where a dashboard exists it is generic: it does not know whether “amount” means revenue, a loan balance or a dosage, or which measures an industry tracks.",
+    features: [
+      {
+        title: "Upload and go",
+        description: "Drop in a CSV file. No labelling, no setup and no SQL.",
+      },
+      {
+        title: "Domain detection",
+        description:
+          "Identifies the industry from the column names alone, and falls back to a general dashboard for data it does not recognise.",
+      },
+      {
+        title: "Metrics overview",
+        description:
+          "KPI cards with each measure’s value, its change and a sparkline of the trend.",
+      },
+      {
+        title: "Visualisation grid",
+        description: "Area, bar and donut charts, themed to the detected domain.",
+      },
+      {
+        title: "AI chat on your data",
+        description:
+          "Each dataset gets its own assistant, which answers with statistics tables and inline charts.",
+      },
+      {
+        title: "Grounded answers",
+        description:
+          "The assistant works through eight deterministic analytics tools, from column statistics and grouping to time series and correlations, so every answer comes from the data.",
+      },
+    ],
+    outcomes: [
+      {
+        title: "Faster decisions",
+        description: "From raw data to insight in minutes.",
+      },
+      {
+        title: "Self-service intelligence",
+        description: "Anyone in the organisation can get answers, not only analysts.",
+      },
+      {
+        title: "Lower analytics cost",
+        description: "No dedicated BI team is needed to produce the dashboard.",
+      },
+    ],
+    coverage: {
+      heading: "Industries it recognises",
+      groups: [
+        {
+          label: "Detected from the data",
+          items: [
+            "Finance",
+            "Retail and e-commerce",
+            "Healthcare",
+            "Human resources",
+            "Education",
+            "Logistics and supply chain",
+            "Marketing",
+            "Manufacturing",
+          ],
+        },
+        {
+          label: "Anything else",
+          items: ["A general dashboard with descriptive statistics"],
+        },
+      ],
+    },
+    demoUrl: null,
+    deckPage: "product deck — SAVANT, now TahlilSiddhi",
   },
 ];
+
+/** Live products only: the counts, the footer and the floor on `/products/`. */
+export const LIVE_PRODUCTS = PRODUCTS.filter((p) => !p.launch);
 
 export const PRODUCT_SLUGS = PRODUCTS.map((p) => p.slug);
 
 /**
- * Products announced but not yet live. They are listed on `/products/` with a name, a
- * practice and one line, and nothing else: no page, no features, no claims, until a deck
- * or Nazir supplies them.
- */
-export interface UpcomingProduct {
-  name: string;
-  category: CategorySlug;
-  tagline: string;
-}
-
-export const UPCOMING_PRODUCTS: UpcomingProduct[] = [
-  {
-    name: "ApexSiddhi",
-    category: "digital-platforms",
-    tagline: "Multi-brand marketplace ecosystem.",
-  },
-  {
-    name: "GateSiddhi",
-    category: "digital-platforms",
-    tagline: "Visitor management and smart gate system.",
-  },
-];
-
-export function upcomingByCategory(category: CategorySlug): UpcomingProduct[] {
-  return UPCOMING_PRODUCTS.filter((p) => p.category === category);
-}
-
-/**
  * The order the products are shown in when they are shown ONE AT A TIME, in a run — the
  * horizontal traverse on the home page, and the focus run on the floor at the top of
- * `/products/`.
+ * `/products/` — in the order Nazir set on 2026-12-28. TahlilSiddhi is on the home page's
+ * run with its launch month; the floor shows live products only.
  *
- * AgentSiddhi leads and VigilSiddhi closes, at Nazir's direction (2026-12-25). Between
- * them the two Digital Platforms products are spaced to break the run: never more than
- * two from the same practice in a row, for whoever adds the next one.
+ * It keeps the old rule: never more than two from the same practice in a row.
  *
  * IT LIVES HERE RATHER THAN IN A COMPONENT because two pages run it, and two copies of an
  * order that carries an argument is two copies that can disagree.
  */
 const RUN_ORDER = [
   "agentsiddhi", // AI & Automation
-  "auditsiddhi", // AI & Automation
-  "shieldsiddhi", // Digital Platforms
-  "intentsiddhi", // AI & Automation
-  "prosiddhi", // Digital Platforms
   "vigilsiddhi", // AI & Automation
+  "prosiddhi", // Digital Platforms
+  "intentsiddhi", // Platform Engineering
+  "tahlilsiddhi", // Digital Platforms, coming January 2027
+  "auditsiddhi", // Platform Engineering
 ];
 
 /**
- * `PRODUCTS`, in run order.
- *
- * Anything not named in `RUN_ORDER` still travels — a product added above and forgotten
- * there appears at the end rather than silently vanishing off the page.
+ * The home page's run. Anything not named in `RUN_ORDER` still travels — a product added
+ * above and forgotten there appears at the end rather than silently vanishing.
  */
-export const PRODUCTS_IN_RUN_ORDER: Product[] = [
-  ...RUN_ORDER.map((slug) => PRODUCTS.find((p) => p.slug === slug)).filter(
-    (p): p is Product => p !== undefined,
-  ),
+export const HOME_RUN: Product[] = [
+  ...RUN_ORDER.flatMap((slug) => PRODUCTS.filter((p) => p.slug === slug)),
   ...PRODUCTS.filter((p) => !RUN_ORDER.includes(p.slug)),
 ];
+
+/** The live products, in run order: the floor on `/products/`. */
+export const PRODUCTS_IN_RUN_ORDER: Product[] = HOME_RUN.filter((p) => !p.launch);
 
 export function getProduct(slug: string): Product | undefined {
   return PRODUCTS.find((p) => p.slug === slug);

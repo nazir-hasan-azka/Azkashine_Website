@@ -90,43 +90,6 @@ export function AgentSiddhiVisual() {
   );
 }
 
-export function ShieldSiddhiVisual() {
-  return (
-    <AppFrame title="ShieldSiddhi — case AZ-1187">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="text-[11px] font-medium text-muted">Reporter</p>
-          <p className="text-sm font-bold text-ink">Anonymous</p>
-          <p className="mt-0.5 text-[11px] text-muted">
-            Access code <span className="font-mono text-ink">7K4-QP9-22B</span>
-          </p>
-        </div>
-        <div className="text-right">
-          <p className="text-[11px] font-medium text-muted">AI risk score</p>
-          <p className="text-2xl font-bold leading-none text-ink">High</p>
-        </div>
-      </div>
-      <div className="mt-3 rounded-xl border border-border px-3">
-        <Row>
-          <span className="text-xs text-ink">Pattern match — 3 related reports</span>
-          <Pill tone="warn">Flagged</Pill>
-        </Row>
-        <Row>
-          <span className="text-xs text-muted">Encrypted two-way channel</span>
-          <Pill tone="pass">Open</Pill>
-        </Row>
-        <Row>
-          <span className="text-xs text-muted">Investigator assigned</span>
-          <Pill tone="brand">Escalated</Pill>
-        </Row>
-      </div>
-      <p className="mt-2 text-[11px] text-muted">
-        No personal data collected · full audit trail retained
-      </p>
-    </AppFrame>
-  );
-}
-
 export function IntentSiddhiVisual() {
   const stages = [
     ["Requirements", "done"],
@@ -236,6 +199,51 @@ export function VigilSiddhiVisual() {
       <p className="mt-2 text-[11px] text-muted">
         Processed on site · no face recognition
       </p>
+    </AppFrame>
+  );
+}
+
+/** Every element is from the TahlilSiddhi (SAVANT) deck: an uploaded CSV, the domain read
+ *  from its column names, KPI cards with a change badge, the chart grid, and the chat that
+ *  answers from the data with a table and a chart. */
+export function TahlilSiddhiVisual() {
+  return (
+    <AppFrame title="TahlilSiddhi — sales-export.csv">
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-[11px] font-medium text-muted">Domain, from the column names</p>
+          <p className="truncate text-sm font-bold text-ink">Retail &amp; e-commerce</p>
+        </div>
+        <Pill tone="brand">No setup</Pill>
+      </div>
+      <div className="mt-3 grid grid-cols-3 gap-2">
+        <Kpi label="Revenue" value="4.2M" delta="+8.1%" />
+        <Kpi label="Avg order value" value="1,240" delta="+2.4%" />
+        <Kpi label="Units sold" value="3,386" delta="+5.7%" />
+      </div>
+      <div className="mt-3 rounded-xl border border-border p-3">
+        <p className="text-[11px] font-medium text-muted">Daily sales trend</p>
+        {/* Drawn here rather than with BarChart, whose fixed height would push the chat
+            line out of the home page's panel. */}
+        <div className="mt-2 flex h-12 items-end gap-1.5" aria-hidden="true">
+          {[38, 46, 41, 58, 52, 64, 60, 72, 68, 81, 76, 88].map((h, i) => (
+            <span
+              key={i}
+              className="flex-1 rounded-t-[3px] bg-brand/70"
+              style={{ height: `${h}%` }}
+            />
+          ))}
+        </div>
+      </div>
+      <div
+        data-live-step=""
+        className="mt-3 flex items-center justify-between gap-3 rounded-lg bg-surface-2 px-3 py-2"
+      >
+        <span className="min-w-0 truncate text-[11px] text-ink">
+          Which category grew fastest this quarter?
+        </span>
+        <Pill tone="pass">Answered from the data</Pill>
+      </div>
     </AppFrame>
   );
 }

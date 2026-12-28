@@ -544,6 +544,20 @@
   pointer-events: none;
 }
 
+/* CAPTURED SCREENS, where a product has them (`ProductScreens`, styled in products.css).
+   The panel box is cut at the bottom like a tall coded interface. Phone captures sit on
+   the quieter ground, so the fade at the cut matches it rather than white. */
+.film-panel-ui.pshots[data-form="phone"]::after {
+  background: linear-gradient(to bottom, transparent, var(--color-surface-2));
+}
+
+/* The launch month beside the practice, for a product not live yet. The negative
+   margin keeps the pill out of the head's height, so this panel lines up with the rest. */
+.film-panel-head .pp-soon-tag {
+  margin-block: -0.4rem;
+  margin-left: auto;
+}
+
 .film-panel-name {
   margin-top: 1.25rem;
   font-size: var(--text-h3);
@@ -958,6 +972,24 @@
     width: auto;
     max-width: none;
     padding-right: 0;
+  }
+
+  /* In a column the panels need not share a height, so captured screens show whole
+     rather than letterboxed in a box sized for the sideways run. */
+  .film-scene[data-flow="sm"] .film-panel-ui.pshots {
+    height: auto;
+    /* Painted whenever it is laid out: with skipping on, an off-screen box keeps the
+       reserved height above and the page jumps as it arrives. */
+    content-visibility: visible;
+    contain-intrinsic-size: none;
+  }
+
+  .film-scene[data-flow="sm"] .film-panel-ui.pshots[data-form="phone"] {
+    padding-bottom: clamp(1rem, 2.5vw, 1.75rem);
+  }
+
+  .film-scene[data-flow="sm"] .film-panel-ui.pshots::after {
+    display: none;
   }
 
   .film-scene[data-flow="sm"] .film-chapter .chmark {

@@ -1,11 +1,13 @@
 import { FILM_RUNNING } from "@/lib/content/film";
 import { FLOOR } from "@/lib/content/floor";
-import { PRODUCTS_IN_RUN_ORDER } from "@/lib/content/products";
+import { HOME_RUN } from "@/lib/content/products";
+import { comingLabel } from "@/lib/content/routes";
 import { CATEGORY_BY_SLUG } from "@/lib/content/taxonomy";
 import {
   ProductVisual,
   hasVisual,
 } from "@/components/product-ui/ProductVisual";
+import { ProductScreens } from "@/components/product-ui/ProductScreens";
 import { ChapterMark } from "@/components/film/Beat";
 import { LiveOnView } from "@/components/home/LiveOnView";
 import Link from "next/link";
@@ -22,7 +24,13 @@ import Link from "next/link";
  * at any width and weigh nothing — which is what replaces the reference sites'
  * photography.
  *
- * THE ORDER IS `PRODUCTS_IN_RUN_ORDER`, and the argument for it lives on that export in
+ * REAL SCREENS WHERE THEY EXIST, from 2026-12-28. A product with `screens` shows captures
+ * of the running product instead of its coded interface: AgentSiddhi from the platform,
+ * ProSiddhi from the app. Each was checked for customer and personal data before it went
+ * in. The floor on `/products/` shows the same screens; the product pages keep the coded
+ * interfaces.
+ *
+ * THE ORDER IS `HOME_RUN`, and the argument for it lives on that export in
  * `products.ts`: never more than two of one practice in a row, and never end on the
  * practice that has the most. It was a private array in this file until 2026-09-07, when
  * the floor started running the same eight products past you one at a time and needed the
@@ -43,8 +51,6 @@ export function RunningPanels({
   eyebrow,
   live = false,
 }: { eyebrow?: string; live?: boolean } = {}) {
-  const products = PRODUCTS_IN_RUN_ORDER;
-
   return (
     <>
       <div className="film-running-head">
@@ -56,45 +62,55 @@ export function RunningPanels({
             title={FILM_RUNNING.title}
           />
         )}
-        <p className="film-heading">{FILM_RUNNING.heading}</p>
         <p className="film-lede">{FILM_RUNNING.lede}</p>
       </div>
 
-      {products.map((product, i) => (
-        <article key={product.slug} className="film-panel">
-          <div className="film-panel-head">
-            <span className="film-panel-n">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <span className="film-panel-cat">
-              {CATEGORY_BY_SLUG[product.category].navLabel}
-            </span>
-          </div>
-
-          {/* The interface itself, at the size it was drawn for. */}
-          {hasVisual(product.slug) && (
-            <div className="film-panel-ui">
-              {live ? (
-                <LiveOnView>
-                  <ProductVisual slug={product.slug} />
-                </LiveOnView>
-              ) : (
-                <ProductVisual slug={product.slug} />
+      {HOME_RUN.map((product, i) => {
+        const screens = product.screens ?? [];
+        return (
+          <article key={product.slug} className="film-panel">
+            <div className="film-panel-head">
+              <span className="film-panel-n">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="film-panel-cat">
+                {CATEGORY_BY_SLUG[product.category].navLabel}
+              </span>
+              {product.launch && (
+                <span className="pp-soon-tag">{comingLabel(product.launch)}</span>
               )}
             </div>
-          )}
 
-          <h3 className="film-panel-name">
-            <Link
-              href={`/products/${product.slug}/`}
-              className="film-panel-link"
-            >
-              {product.name}
-            </Link>
-          </h3>
-          <p className="film-panel-tagline">{product.tagline}</p>
-        </article>
-      ))}
+            {/* Captured screens where the product has them, otherwise the coded
+                interface at the size it was drawn for. */}
+            {screens.length > 0 ? (
+              <ProductScreens screens={screens} className="film-panel-ui" />
+            ) : (
+              hasVisual(product.slug) && (
+                <div className="film-panel-ui">
+                  {live ? (
+                    <LiveOnView>
+                      <ProductVisual slug={product.slug} />
+                    </LiveOnView>
+                  ) : (
+                    <ProductVisual slug={product.slug} />
+                  )}
+                </div>
+              )
+            )}
+
+            <h3 className="film-panel-name">
+              <Link
+                href={`/products/${product.slug}/`}
+                className="film-panel-link"
+              >
+                {product.name}
+              </Link>
+            </h3>
+            <p className="film-panel-tagline">{product.tagline}</p>
+          </article>
+        );
+      })}
 
       {/* Three plates at three depths, in CSS and nothing else — a still of what the
           floor at the top of `/products/` does with these same eight products, standing

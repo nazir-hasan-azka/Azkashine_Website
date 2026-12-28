@@ -236,6 +236,16 @@
   pointer-events: none;
 }
 
+/* Captured phone screens sit on the quieter ground (`.pshots` in products.css), so the
+   panel takes that ground too and the fade at the cut matches it. */
+.room-panel-ui[data-shots="phone"] {
+  background: var(--color-surface-2);
+}
+
+.room-panel-ui[data-shots="phone"]::after {
+  background: linear-gradient(to bottom, transparent, var(--color-surface-2));
+}
+
 /* DEPTH AS HAZE, NOT AS TRANSPARENCY. The room's own ground laid over an opaque panel and
    clipped by its rounded corners. Taking depth out of the panel's opacity made a white
    interface see-through: on the dark ground you read the panel behind through the one in

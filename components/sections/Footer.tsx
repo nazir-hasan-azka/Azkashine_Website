@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { CATEGORIES } from "@/lib/content/taxonomy";
-import { PRODUCTS } from "@/lib/content/products";
+import { LIVE_PRODUCTS } from "@/lib/content/products";
 import { SERVICES } from "@/lib/content/services";
 import { SITE } from "@/lib/content/site";
 
@@ -68,7 +68,6 @@ export function Footer() {
                 label: c.name,
                 href: `/what-we-do/${c.slug}/`,
               })),
-              { label: "All capabilities", href: "/what-we-do/" },
             ]}
           />
 
@@ -77,7 +76,7 @@ export function Footer() {
               hard-coded 5, which silently unbalanced the row when a product left. */}
           <FooterColumn
             title="Products"
-            links={PRODUCTS.slice(0, Math.ceil(PRODUCTS.length / 2)).map((p) => ({
+            links={LIVE_PRODUCTS.slice(0, Math.ceil(LIVE_PRODUCTS.length / 2)).map((p) => ({
               label: p.name,
               href: `/products/${p.slug}/`,
             }))}
@@ -86,7 +85,7 @@ export function Footer() {
           <FooterColumn
             title="More products"
             links={[
-              ...PRODUCTS.slice(Math.ceil(PRODUCTS.length / 2)).map((p) => ({
+              ...LIVE_PRODUCTS.slice(Math.ceil(LIVE_PRODUCTS.length / 2)).map((p) => ({
                 label: p.name,
                 href: `/products/${p.slug}/`,
               })),

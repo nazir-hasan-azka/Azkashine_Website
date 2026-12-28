@@ -7,13 +7,11 @@
  * Counts are derived from `PRODUCTS` where a sentence can carry a variable, so they cannot
  * drift — a number written as a word in a sentence is a number nobody updates.
  *
- * TWO PRACTICES FROM 2026-10-06, when Cloud Services & Testing was retired. The products
- * split 4 / 2 between them, which is a fact and not something to hide, but no sentence
- * here presents AI as the main event and the other as the remainder. Where a count would
- * do that, the sentence counts capabilities instead — those are four and four.
+ * THREE PRACTICES FROM 2026-12-28, as on the Technical portfolio slide. No sentence here
+ * presents one practice as the main event and the others as the remainder.
  */
 
-import { PRODUCTS } from "./products";
+import { LIVE_PRODUCTS } from "./products";
 
 /** Written as digits nowhere: a sentence needs the word. Derived, so it cannot go stale. */
 const COUNT_WORDS = [
@@ -29,15 +27,15 @@ const COUNT_WORDS = [
   "nine",
   "ten",
 ] as const;
-const productCount = COUNT_WORDS[PRODUCTS.length] ?? String(PRODUCTS.length);
+const productCount = COUNT_WORDS[LIVE_PRODUCTS.length] ?? String(LIVE_PRODUCTS.length);
 
 export const WHAT_WE_DO_PAGE = {
   metaTitle: "What we do",
   metaDescription:
-    "Seven capabilities across two practices: AI & Automation and Digital Platforms.",
+    "AI & Automation, Digital Platforms and Platform Engineering: the three practices Azkashine works in, and the products built on each.",
   crumb: "What we do",
   title: "What we do",
-  lede: "Two practices, seven capabilities — and the products built on top of them.",
+  lede: "Three practices, and the products built on each.",
   /** Prefix for the link into a practice. The practice name completes it. */
   moreOn: "More on",
   productsLabel: "Products",
@@ -51,24 +49,29 @@ export const CATEGORY_PAGE = {
   productsHeading: "Products in this practice",
   workHeading: "Platforms we have built",
   workLede: "Delivered client platforms, not products in our own line.",
-  siblingsHeading: "The other practice",
+  siblingsHeading: "The other practices",
 } as const;
 
 export const PRODUCTS_PAGE = {
   metaTitle: "Products",
   metaDescription:
-    "Six products built and operated by Azkashine — governed AI agents, audit intelligence and XBRL automation, whistleblowing, telecom service fulfilment, frontline hiring, and vision AI.",
+    "Products built and operated by Azkashine — governed AI agents, vision AI, frontline hiring, telecom service fulfilment, and audit intelligence with XBRL automation.",
   crumb: "Products",
   title: "Products",
   lede: `${
     productCount.charAt(0).toUpperCase() + productCount.slice(1)
   } platforms, grouped by the practice they belong to. Each one is built, run, and supported by Azkashine.`,
   learnMore: "Learn more",
-  /** The coming-soon list under each practice's live products. */
-  comingSoon: "Coming soon",
+  /** Followed by the launch month: "Coming January 2027". */
+  comingIn: "Coming",
   /** The audit interaction. Hovering or focusing a product reveals where it came from. */
   sourceLabel: "Source",
 } as const;
+
+/** The tag on a product that has not launched yet: "Coming January 2027". */
+export function comingLabel(launch: string): string {
+  return `${PRODUCTS_PAGE.comingIn} ${launch}`;
+}
 
 export const PRODUCT_PAGE = {
   problemHeading: "The problem",

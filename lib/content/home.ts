@@ -30,7 +30,6 @@ export const HOME_HERO = {
 export const HOME_PAGE = {
   whatWeDo: {
     eyebrow: "What we do",
-    title: "Two practices, seven capabilities and six products.",
     more: "More on",
   },
   products: {

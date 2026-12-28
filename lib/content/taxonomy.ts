@@ -3,10 +3,11 @@
  * Portfolio"). The deck's own section dividers already follow these buckets, so the site
  * structure mirrors how the business describes itself.
  *
- * TWO PRACTICES, FROM 2026-10-06. The deck has three buckets; the third, Cloud Services &
- * Testing, was removed from the site at Nazir's call, with its four capabilities (DevOps,
- * Automation & Quality Engineering, Managed Services, Wireless Testing). Its one product,
- * the cloud orchestration platform, is now IntentSiddhi under AI & Automation.
+ * THREE PRACTICES, FROM 2026-12-28, matching slide 4 ("Technical portfolio") of the
+ * December profile deck, at Nazir's direction: AI & Automation, Digital Platforms and
+ * Platform Engineering, three capabilities each. Platform Engineering brings back the
+ * cloud, testing and managed-service work the retired Cloud Services & Testing practice
+ * held until 2026-10-06.
  *
  * Capability names and their one-line descriptors are taken from the deck, set in sentence
  * case (2026-10-06) like every other heading on the site;
@@ -27,12 +28,12 @@
  *     whole visual language comes from.
  */
 
-export type CategorySlug = "ai-automation" | "digital-platforms";
+export type CategorySlug = "ai-automation" | "digital-platforms" | "platform-engineering";
 
 export interface Capability {
-  /** Verbatim capability name from deck p4. */
+  /** Capability name from the deck's Technical portfolio slide. */
   title: string;
-  /** Verbatim one-liner from deck p4. */
+  /** The slide's one-liner under it. */
   descriptor: string;
   /** Expanded copy for the category page. */
   detail: string;
@@ -40,7 +41,7 @@ export interface Capability {
 
 export interface Category {
   slug: CategorySlug;
-  /** Verbatim bucket name from deck p4. */
+  /** Practice name from the Technical portfolio slide. */
   name: string;
   /** Short label used in navigation. */
   navLabel: string;
@@ -63,21 +64,21 @@ export const CATEGORIES: Category[] = [
     capabilities: [
       {
         title: "AI-driven automation",
-        descriptor: "GenAI and agentic AI that take on repetitive, rules-heavy work.",
+        descriptor: "Automating repetitive tasks with GenAI and agentic AI.",
         detail:
-          "Agentic systems that pursue a goal rather than replay a script — planning, reasoning, acting, and adapting as conditions change, with human approval at the points that matter.",
+          "GenAI and agentic AI that take on repetitive, rules-heavy work, from document processing to exception handling, with human approval at the points that matter.",
+      },
+      {
+        title: "Agentic AI platform",
+        descriptor: "Rapidly build, deploy, orchestrate and govern intelligent AI agents at scale.",
+        detail:
+          "One platform for multi-agent orchestration, autonomous decision-making, human oversight and enterprise integration, so agents reach production without being rebuilt for every use case.",
       },
       {
         title: "AI-integrated ecosystem",
-        descriptor: "AI added to the systems you already run, in real time.",
+        descriptor: "Modernise real-time applications.",
         detail:
           "Adding AI to systems already in production — conversational interfaces, document understanding, and CRM-connected retrieval — without rebuilding what already works.",
-      },
-      {
-        title: "AI-based network optimisation",
-        descriptor: "AI operations for telecom networks.",
-        detail:
-          "AI-Ops for telecom operators: anticipating degradation, prioritising interventions, and reducing manual triage across network operations.",
       },
     ],
   },
@@ -88,31 +89,54 @@ export const CATEGORIES: Category[] = [
     tagline: "Enterprise platforms, built to last.",
     image: "digital-platforms",
     intro:
-      "Our platforms have more than one kind of user. An advertiser, a partner and an administrator, each seeing a different thing, over one engine. Real money moves through them, or real compliance does — our whistleblowing platform is built to the EU Whistleblower Directive and ISO 37002, with anonymous reporting and a complete audit trail. And somebody has to run the whole thing on a Tuesday two years from now, without calling us.",
+      "Our platforms have more than one kind of user: an advertiser, a partner and an administrator, each seeing a different view over one engine. We build them for web and mobile, integrate and govern the data behind them, and hand over systems your own team can run.",
     capabilities: [
       {
         title: "Custom software solutions",
-        descriptor: "Multi-portal platforms built around your business.",
+        descriptor: "Evolving hybrid smart platforms.",
         detail:
           "End-to-end platform builds spanning multiple portals and roles — advertiser, partner, and administrator views over one core engine, each with its own permissions and reporting.",
       },
       {
         title: "Smart applications",
-        descriptor: "Web and mobile applications for every kind of user.",
+        descriptor: "Web and mobile applications.",
         detail:
           "Web and mobile applications designed for the conditions they actually run in: shared devices, patchy connectivity, and users who will not be trained.",
       },
       {
         title: "Data governance & ETL",
-        descriptor: "Integrating, transforming and governing enterprise data.",
+        descriptor: "Integrating and transforming data.",
         detail:
           "Integrating and transforming data across systems, with the lineage, validation, and access controls needed to trust what comes out the other side.",
       },
+    ],
+  },
+  {
+    slug: "platform-engineering",
+    name: "Platform Engineering",
+    navLabel: "Platform Engineering",
+    tagline: "Cloud, quality and operations for what we deliver.",
+    image: "platform-engineering",
+    intro:
+      "We provision, test and operate the infrastructure our platforms run on: DevOps across AWS, Azure and GCP, end-to-end testing that extends to GenAI systems, and managed operation after go-live.",
+    capabilities: [
       {
-        title: "AI-enabled platforms",
-        descriptor: "Platforms with AI at the core, for any sector.",
+        title: "Cloud services",
+        descriptor: "Strategic DevOps implementations.",
         detail:
-          "Platforms where AI is the product rather than a feature — case triage, risk detection, and document intelligence built into the core workflow.",
+          "DevOps, site reliability engineering and infrastructure provisioning across AWS, Azure and GCP, turning infrastructure requests into governed, repeatable deployments.",
+      },
+      {
+        title: "Quality engineering",
+        descriptor: "End-to-end testing and automation.",
+        detail:
+          "Test development and execution across functional, non-functional, integration and penetration testing, extending to prompt validation and RAG groundedness testing for GenAI systems.",
+      },
+      {
+        title: "Managed services",
+        descriptor: "Unwavering operational excellence.",
+        detail:
+          "We operate the platforms we build and the infrastructure beneath them after go-live, with defined ownership rather than best-effort support.",
       },
     ],
   },

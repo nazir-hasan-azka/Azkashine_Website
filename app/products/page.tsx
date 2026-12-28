@@ -9,7 +9,7 @@ import { RoomPanels } from "@/components/floor/RoomPanels";
 import { PRODUCTS_PAGE, WHAT_WE_DO_PAGE } from "@/lib/content/routes";
 import { PRODUCT_ROUTES } from "@/lib/content/product-pages";
 import { CATEGORIES } from "@/lib/content/taxonomy";
-import { productsByCategory, upcomingByCategory } from "@/lib/content/products";
+import { productsByCategory } from "@/lib/content/products";
 
 export const metadata: Metadata = {
   title: PRODUCTS_PAGE.metaTitle,
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * The product index: the live products, grouped by the practice that owns them, with the
- * ones coming soon listed under each practice's grid.
+ * The product index: every product, grouped by the practice that owns them. One that has
+ * not launched carries its launch month on its card.
  *
  * THE PRACTICES GET IDENTICAL TREATMENT. The split is five and two — a fact, and not one
  * to hide — but the page must not read as an AI product line with an afterthought. So every practice band is built from the same four pieces in the same
@@ -45,10 +45,9 @@ export const metadata: Metadata = {
  * caps the box to the cards it has, so a practice with two products shows two cards at
  * the same size as the five above them.
  *
- * COMING SOON, from 2026-10-06. Announced products get a card with a name, the practice,
- * one line and a tag, and no link: there is no page behind them yet, and a card that
- * looks clickable and goes nowhere is the fault `tests/links.mjs` exists to catch. That hook is new; the pattern
- * follows `.band[data-tone]` in `globals.css` rather than inventing a second one.
+ * COMING SOON, from 2026-12-28. A product with a launch month has a page and an ordinary
+ * card, with a "Coming January 2027" tag beside its practice. It used to be a name-only
+ * card with no link in a second grid, until TahlilSiddhi had content of its own.
  */
 export default function ProductsPage() {
   return (
@@ -68,8 +67,7 @@ export default function ProductsPage() {
 
       {CATEGORIES.map((category, index) => {
         const products = productsByCategory(category.slug);
-        const upcoming = upcomingByCategory(category.slug);
-        if (products.length === 0 && upcoming.length === 0) return null;
+        if (products.length === 0) return null;
         const headingId = `${category.slug}-heading`;
 
         return (
@@ -90,21 +88,6 @@ export default function ProductsPage() {
                 <ProductCard key={product.slug} product={product} />
               ))}
             </div>
-
-            {upcoming.length > 0 && (
-              <div className="pgrid pp-soon" data-count={upcoming.length}>
-                {upcoming.map((product) => (
-                  <article key={product.name} className="pcard">
-                    <div className="pcard-top">
-                      <span className="pcard-cat">{category.navLabel}</span>
-                      <span className="pp-soon-tag">{PRODUCTS_PAGE.comingSoon}</span>
-                    </div>
-                    <h3 className="pcard-name">{product.name}</h3>
-                    <p className="pcard-tagline">{product.tagline}</p>
-                  </article>
-                ))}
-              </div>
-            )}
 
             <p className="pp-more">
               <Link href={`/what-we-do/${category.slug}/`} className="tlink">

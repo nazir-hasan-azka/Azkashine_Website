@@ -1,9 +1,10 @@
 /**
  * The partner logos, shown in the closing chapter of the home page.
  *
- * TEN PARTNERS. Nazir named fifteen on 2026-10-06; AionX, IXAI, Qudrah, Prowess and Open
+ * EIGHT PARTNERS. Nazir named fifteen on 2026-10-06; AionX, IXAI, Qudrah, Prowess and Open
  * Insights Technology were removed at his direction on 2026-12-25, having done no business
- * together in the past year. New partners are added once their NDAs are signed.
+ * together in the past year, and Engine AI and Telenoc on 2026-12-28. New partners are
+ * added once their NDAs are signed.
  *
  * WHERE THE ARTWORK CAME FROM. Every mark was taken from the company's own website on
  * 2026-10-06 — the logo file its header serves, as SVG where the site has one (Vi, VVDN,
@@ -43,10 +44,8 @@ export const CLIENT_LOGOS: ClientLogo[] = [
   { file: "sasken.png", name: "Sasken Technologies", width: 578, height: 350, country: "India" },
   { file: "vvdn.svg", name: "VVDN Technologies", width: 981, height: 342, country: "India" },
   { file: "cloudit.png", name: "CloudIT ME", width: 491, height: 210, country: "Qatar" },
-  { file: "engineai.png", name: "Engine AI", width: 1196, height: 194, country: "Oman" },
   { file: "mvs360.svg", name: "MVS360", width: 160, height: 84, country: "USA" },
   { file: "csg.png", name: "Centre Systems Group", width: 1562, height: 527, country: "Saudi Arabia & UAE" },
-  { file: "telenoc.png", name: "Telenoc", width: 391, height: 147, country: "Saudi Arabia" },
   { file: "mruqmi.png", name: "Mishroua Ruqmi for IT Systems", width: 1192, height: 193, country: "Saudi Arabia" },
   { file: "mizala.png", name: "Mizala", width: 698, height: 190, weight: 0.9, country: "Saudi Arabia" },
 ];

@@ -207,7 +207,7 @@ export function Navbar() {
       {/* Desktop dropdown panels */}
       {menu === "what-we-do" && (
         <DesktopPanel onNavigate={() => setMenu(null)}>
-          <div className="grid gap-8 py-8 lg:grid-cols-2">
+          <div className="grid gap-8 py-8 lg:grid-cols-3">
             {CAPABILITY_MENU.map((item) => (
               <Link
                 key={item.href}
@@ -234,7 +234,7 @@ export function Navbar() {
 
       {menu === "products" && (
         <DesktopPanel onNavigate={() => setMenu(null)}>
-          <div className="grid gap-x-10 gap-y-8 py-8 lg:grid-cols-2">
+          <div className="grid gap-x-10 gap-y-8 py-8 lg:grid-cols-3">
             {CATEGORIES.map((cat) => {
               const items = PRODUCTS.filter((p) => p.category === cat.slug);
               if (items.length === 0) return null;

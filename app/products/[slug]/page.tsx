@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Page, Section, SectionHead } from "@/components/site/Page";
 import { RouteHeader } from "@/components/site/RouteHeader";
 import { ProductVisual, hasVisual } from "@/components/product-ui/ProductVisual";
-import { PRODUCTS_PAGE, PRODUCT_PAGE } from "@/lib/content/routes";
+import { PRODUCTS_PAGE, PRODUCT_PAGE, comingLabel } from "@/lib/content/routes";
 import { PRODUCT_ROUTES } from "@/lib/content/product-pages";
 import { CATEGORY_BY_SLUG } from "@/lib/content/taxonomy";
 import { PRODUCT_SLUGS, getProduct } from "@/lib/content/products";
@@ -95,7 +95,11 @@ export default async function ProductPage({
           { label: PRODUCTS_PAGE.crumb, href: "/products/" },
           { label: product.name },
         ]}
-        eyebrow={category.name}
+        eyebrow={
+          product.launch
+            ? `${category.name} · ${comingLabel(product.launch)}`
+            : category.name
+        }
         title={product.name}
         lede={product.tagline}
       />

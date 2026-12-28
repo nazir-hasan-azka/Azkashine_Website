@@ -30,7 +30,7 @@ export const INDUSTRIES: Industry[] = [
     tagline: "AI-driven network operations and automated provisioning.",
     intro:
       "Telecom operators carry the most operational complexity and the least tolerance for downtime. Our work here centres on AI-based network optimisation and on automating the provisioning cycles that slow customer onboarding.",
-    capabilities: ["AI-based network optimisation", "AI-driven automation"],
+    capabilities: ["AI-driven automation", "Cloud services"],
     products: ["intentsiddhi"],
     primaryCategory: "ai-automation",
   },
@@ -43,10 +43,10 @@ export const INDUSTRIES: Industry[] = [
       "Public sector work carries obligations that commercial projects do not — auditability, data residency, procurement rigour, and the requirement that a decision can be explained after the fact. Our platforms are built with approval checkpoints, audit trails, and role-based access as defaults rather than additions.",
     capabilities: [
       "AI-driven automation",
-      "AI-enabled platforms",
       "Custom software solutions",
+      "Managed services",
     ],
-    products: ["shieldsiddhi", "auditsiddhi", "agentsiddhi"],
+    products: ["auditsiddhi", "agentsiddhi"],
     primaryCategory: "digital-platforms",
   },
   {

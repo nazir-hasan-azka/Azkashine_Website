@@ -3,7 +3,7 @@ import {
   AuditSiddhiVisual,
   IntentSiddhiVisual,
   ProSiddhiVisual,
-  ShieldSiddhiVisual,
+  TahlilSiddhiVisual,
   VigilSiddhiVisual,
 } from "./visuals";
 
@@ -11,9 +11,9 @@ import {
 const VISUALS: Record<string, () => React.JSX.Element> = {
   auditsiddhi: AuditSiddhiVisual,
   agentsiddhi: AgentSiddhiVisual,
-  shieldsiddhi: ShieldSiddhiVisual,
   intentsiddhi: IntentSiddhiVisual,
   prosiddhi: ProSiddhiVisual,
+  tahlilsiddhi: TahlilSiddhiVisual,
   vigilsiddhi: VigilSiddhiVisual,
 };
 

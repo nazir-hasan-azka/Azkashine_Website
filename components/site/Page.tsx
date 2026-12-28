@@ -77,7 +77,8 @@ export function SectionHead({
   id?: string;
   ghost?: string;
   eyebrow?: string;
-  title: string;
+  /** Optional: a band can be headed by its eyebrow alone, which then carries `id`. */
+  title?: string;
   lede?: string;
   level?: 2 | 3;
 }) {
@@ -90,10 +91,16 @@ export function SectionHead({
         </span>
       )}
       <div className="sh-body reveal-group">
-        {eyebrow && <p className="sh-eyebrow">{eyebrow}</p>}
-        <Heading id={id} className="sh-title">
-          {title}
-        </Heading>
+        {eyebrow && (
+          <p id={title ? undefined : id} className="sh-eyebrow">
+            {eyebrow}
+          </p>
+        )}
+        {title && (
+          <Heading id={id} className="sh-title">
+            {title}
+          </Heading>
+        )}
         {lede && <p className="sh-lede">{lede}</p>}
       </div>
     </div>

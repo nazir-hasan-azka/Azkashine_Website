@@ -5,6 +5,7 @@ import { PRODUCTS_IN_RUN_ORDER } from "@/lib/content/products";
 import { CATEGORIES, CATEGORY_BY_SLUG } from "@/lib/content/taxonomy";
 import { INDUSTRIES } from "@/lib/content/industries";
 import { ProductVisual, hasVisual } from "@/components/product-ui/ProductVisual";
+import { ProductScreens, screenForm } from "@/components/product-ui/ProductScreens";
 import {
   DESKTOP,
   HANDHELD,
@@ -18,8 +19,8 @@ import {
 } from "@/lib/floor/room";
 
 /**
- * What stands in the room: the signage on the walls and the eight coded product
- * interfaces. The floor is not here — it lives in `Room.tsx`, outside the turning element,
+ * What stands in the room: the signage on the walls and the live products — captured
+ * screens where a product has them (from 2026-12-28), its coded interface otherwise. The floor is not here — it lives in `Room.tsx`, outside the turning element,
  * for the performance reason recorded on `floorTransform`.
  *
  * A SERVER COMPONENT, the same split `RunningPanels.tsx` uses — the interfaces are several
@@ -107,7 +108,12 @@ export function RoomPanels() {
               } as CSSProperties
             }
           >
-            {hasVisual(product.slug) && (
+            {product.screens ? (
+              <div className="room-panel-ui" data-shots={screenForm(product.screens)}>
+                <ProductScreens screens={product.screens} />
+                <span aria-hidden="true" className="room-haze" />
+              </div>
+            ) : hasVisual(product.slug) && (
               <div className="room-panel-ui">
                 <ProductVisual slug={product.slug} />
                 {/* The haze. Distance is the room's own ground laid OVER an opaque panel,

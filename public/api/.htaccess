@@ -1,0 +1,5 @@
+# The contact form's settings hold the Resend key. The deploy writes them here; nobody
+# may read them over the web. (The file also exits before printing anything if run.)
+<Files "contact-config.php">
+  Require all denied
+</Files>

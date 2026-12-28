@@ -6,11 +6,12 @@
  * legal name — is already in `site.ts` and is read from there, so there is exactly one
  * place a phone number can be wrong.
  *
- * WHY THERE IS NO FORM, carried across from the old route because it is a decision and
- * not an omission: this is a static export with no server behind it. A contact form
- * would need a third-party endpoint or would silently fail, and a form that swallows an
- * enquiry is worse than no form. Email and telephone links work everywhere and go
- * straight to a person.
+ * THE FORM, from 2026-12-28. There was none for as long as the site had no server, because
+ * a form that swallows an enquiry is worse than no form. Hostinger runs PHP beside the
+ * static export, so `public/api/contact.php` now sends each enquiry through Resend to the
+ * addresses in the repository's CONTACT_TO secret. If sending fails the visitor is told so
+ * and given the sales address, so an enquiry is never lost without them knowing. Email
+ * and telephone links stay: they work everywhere and go straight to a person.
  *
  * The old metadata description hard-coded the email address and the first phone number
  * as literal text, which put two facts outside the content layer's single source. They
@@ -27,6 +28,24 @@ export const CONTACT = {
   title: "Contact us",
   lede: "Tell us what you are trying to solve. If we are not the right fit, we will say so.",
   detailsHeading: "Contact details",
+  form: {
+    heading: "Send us a message",
+    lede: "Tell us what you need and we will reply by email.",
+    name: "Your name",
+    email: "Work email",
+    company: "Company (optional)",
+    topic: "What is it about? (optional)",
+    topicPlaceholder: "Choose one",
+    message: "Message",
+    submit: "Send message",
+    sending: "Sending…",
+    sent: "Thank you. Your message has been sent, and we will reply by email.",
+    invalid: "Please check your name, email address and message, then try again.",
+    /** Followed by the sales address as a link. */
+    failed: "Your message could not be sent. Please email us at",
+    /** The honeypot's label. People never see the field; a bot that fills it is ignored. */
+    trap: "Leave this field empty",
+  },
   emailHeading: "Email",
   phoneHeading: "Phone",
   officeHeading: "Office",
@@ -55,6 +74,13 @@ export function productEnquiryHref(name: string): string {
     `${name} ${CONTACT.enquiry.subjectSuffix}`,
   )}`;
 }
+
+/** The form's "What is it about?" list: every product, then the two that are not one. */
+export const ENQUIRY_TOPICS = [
+  ...PRODUCTS.map((p) => p.name),
+  "Services",
+  "Something else",
+];
 
 export const ENQUIRY_PRODUCTS = PRODUCTS.map((p) => ({
   name: p.name,

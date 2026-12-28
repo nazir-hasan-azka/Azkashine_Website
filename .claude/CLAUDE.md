@@ -3,7 +3,11 @@
 # Azkashine website
 
 Marketing site for **Azkashine**. Next.js App Router, TypeScript, Tailwind v4, exported as
-static files to Hostinger. No backend, no database, no CDN.
+static files to Hostinger. No database, no CDN. The one server-side piece is the contact
+form's endpoint, `public/api/contact.php`, which Hostinger runs as PHP and which sends
+each enquiry through Resend (2026-12-28). Its key and recipients are the repository
+secrets `RESEND_API_KEY` and `CONTACT_TO`, written onto the server by the deploy — never
+into this public repository.
 
 `.claude/PLAN.md` is what is being built and in what order. `.claude/BRIEF.md` is the
 diagnosis it all comes from — read it once. `.claude/DIRECTION.md` is where the design is
@@ -21,9 +25,10 @@ disk as of 2026-09-10; everything it contributed is already in `lib/content/`.
 ## Where it stands
 
 **Live in production.** Fourteen routes at **https://www.azkashine.com** since
-2026-09-07; last deployed 2026-10-08 (`f0d0aa2`). Six products under the Siddhi
-names (CloudSiddhi became IntentSiddhi on 2026-10-07), two coming soon, two practices,
-four services. `PLAN.md` has the 2026-10-06 to 08 record and what is waiting on Nazir.
+2026-09-07; last deployed 2026-12-28. Five products under the Siddhi
+names (CloudSiddhi became IntentSiddhi on 2026-10-07), TahlilSiddhi (Savant AI renamed)
+coming January 2027 with its own page,
+three practices as on the deck's Technical portfolio slide (2026-12-28), four services. `PLAN.md` has the 2026-10-06 to 08 record and what is waiting on Nazir.
 
 ### One repository, one site
 

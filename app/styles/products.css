@@ -34,20 +34,8 @@
 }
 
 /* ── Coming soon ─────────────────────────────────────────────────────────
-   A second grid under the live one, the same cards with no link and a tag. The
-   quieter ground says "not yet" before the tag is read. */
-.pp-soon {
-  margin-top: clamp(1.25rem, 2vw, 1.75rem);
-}
-
-.pp-soon .pcard {
-  background: var(--color-surface-2);
-}
-
-.pp-soon .pcard-name {
-  color: var(--color-muted);
-}
-
+   The launch-month tag on a product that is not live yet: on its card, on the home
+   page's run, and in its page's eyebrow. */
 .pp-soon-tag {
   padding: 0.3rem 0.55rem;
   border: 1px solid var(--color-border-strong);
@@ -59,6 +47,40 @@
   text-transform: uppercase;
   color: var(--color-blue-700);
   white-space: nowrap;
+}
+
+/* Kept out of the row's height, so the card's name lines up with its neighbours'. */
+.pcard-top .pp-soon-tag {
+  margin-block: -0.4rem;
+}
+
+/* ── Captured screens ─────────────────────────────────────────────────────
+   `ProductScreens`: a desktop capture fills the width of its box; phone captures stand in
+   a row on the quieter ground. The box — its height, border and the fade at the cut — is
+   the panel's: `.film-panel-ui` on the home page, `.room-panel-ui` on the floor. */
+.pshots img {
+  display: block;
+  height: auto;
+}
+
+.pshots[data-form="desktop"] img {
+  width: 100%;
+}
+
+.pshots[data-form="phone"] {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(0.5rem, 2vw, 1.25rem);
+  padding: clamp(1rem, 2.5vw, 1.75rem) 1rem 0;
+  background: var(--color-surface-2);
+}
+
+.pshots[data-form="phone"] img {
+  width: 11rem;
+  max-width: 30%;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 1.25rem;
 }
 
 /* WCAG 2.2 SC 2.5.8, which `tests/links.mjs` checks at three widths. The inline
